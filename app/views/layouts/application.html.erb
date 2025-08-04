@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Rails8 Saas Template" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+
+    <%# Live-reload script, only in development %>
+    <% if Rails.env.development? %>
+      <script src="http://localhost:35729/livereload.js"></script>
+    <% end %>
+  </head>
+
+  <body class="flex flex-col min-h-screen">
+    <nav class="bg-white shadow-sm fixed top-0 left-0 w-full z-50" data-controller="navbar">
+      <div class="container mx-auto px-5">
+        <div class="flex items-center justify-between h-16">
+          <!-- Left-aligned items -->
+          <div class="flex-shrink-0">
+            <%= link_to root_path, class: "flex items-center space-x-2 text-gray-800 hover:text-gray-600" do %>
+              <%= icon "cube", library: "fontawesome", type: "custom", variant: "solid", class: "h-8 w-8 text-blue-500" %>
+              
+
+              <span class="font-semibold text-lg">Rails 8 SaaS Template</span>
+            <% end %>
+          </div>
+
+          <!-- Center-aligned items (hidden on mobile) -->
+          <div class="hidden md:flex md:justify-center md:space-x-8">
+            <%= link_to "About", about_path, class: "text-gray-600 hover:text-gray-800 px-3 py-2 rounded-md text-sm font-medium" %>
+            <%= link_to "Theme", theme_path, class: "text-gray-600 hover:text-gray-800 px-3 py-2 rounded-md text-sm font-medium" %>
+          </div>
+
+          <!-- Right-aligned items -->
+          <div class="hidden md:flex items-center space-x-4">
+            <%= link_to "Login", "#", class: "text-gray-600 hover:text-gray-800 px-3 py-2 rounded-md text-sm font-medium" %>
+            <%= link_to "Sign Up", "#", class: "bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium" %>
+          </div>
+
+          <!-- Hamburger menu (mobile) -->
+          <div class="-mr-2 flex md:hidden">
+            <button data-action="click->navbar#toggle" type="button" class="bg-white inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              <span class="sr-only">Open main menu</span>
+              <%= icon "bars", library: "fontawesome", type: "custom", variant: "solid", class: "h-8 w-8 text-blue-500" %>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile menu, show/hide based on menu state. -->
+      <div data-navbar-target="menu" class="md:hidden hidden">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+          <%= link_to "About", about_path, class: "text-gray-600 hover:text-gray-800 block px-3 py-2 rounded-md text-base font-medium" %>
+          <%= link_to "Theme", theme_path, class: "text-gray-600 hover:text-gray-800 block px-3 py-2 rounded-md text-base font-medium" %>
+          <hr class="my-2"/>
+          <%= link_to "Login", "#", class: "text-gray-600 hover:text-gray-800 block px-3 py-2 rounded-md text-base font-medium" %>
+          <%= link_to "Sign Up", "#", class: "bg-blue-500 hover:bg-blue-600 text-white block px-3 py-2 rounded-md text-base font-medium" %>
+        </div>
+      </div>
+    </nav>
+    
+        <main class="container mx-auto mt-28 px-5 flex flex-grow">
+      <%= yield %>
+    </main>
+
+    <footer class="bg-gray-100 border-t border-gray-200 mt-auto">
+      <div class="container mx-auto px-5 py-6 text-center">
+        <p class="text-gray-600 text-sm">&copy; <%= Time.now.year %> Rails 8 SaaS Template. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
