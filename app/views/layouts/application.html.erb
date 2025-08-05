@@ -27,14 +27,14 @@
     <% end %>
   </head>
 
-  <body class="flex flex-col min-h-screen">
+  <body class="flex flex-col min-h-screen bg-[var(--bg)] text-[var(--fg)]">
     <nav class="bg-white shadow-sm fixed top-0 left-0 w-full z-50" data-controller="navbar">
       <div class="container mx-auto px-5">
         <div class="flex items-center justify-between h-16">
           <!-- Left-aligned items -->
           <div class="flex-shrink-0">
             <%= link_to root_path, class: "flex items-center space-x-2 text-gray-800 hover:text-gray-600" do %>
-              <%= icon "cube", library: "fontawesome", type: "custom", variant: "solid", class: "h-8 w-8 text-blue-500" %>
+              <%= icon "cube", library: "fontawesome", type: "custom", variant: "solid", class: "h-8 w-8 text-[var(--accent)]" %>
               
 
               <span class="font-semibold text-lg">Rails 8 SaaS Template</span>
@@ -50,14 +50,14 @@
           <!-- Right-aligned items -->
           <div class="hidden md:flex items-center space-x-4">
             <%= link_to "Login", "#", class: "text-gray-600 hover:text-gray-800 px-3 py-2 rounded-md text-sm font-medium" %>
-            <%= link_to "Sign Up", "#", class: "bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium" %>
+            <%= link_to "Sign Up", "#", class: "bg-[var(--accent)] hover:opacity-90 text-white px-4 py-2 rounded-md text-sm font-medium" %>
           </div>
 
           <!-- Hamburger menu (mobile) -->
           <div class="-mr-2 flex md:hidden">
             <button data-action="click->navbar#toggle" type="button" class="bg-white inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
               <span class="sr-only">Open main menu</span>
-              <%= icon "bars", library: "fontawesome", type: "custom", variant: "solid", class: "h-8 w-8 text-blue-500" %>
+              <%= icon "bars", library: "fontawesome", type: "custom", variant: "solid", class: "h-8 w-8 text-[var(--accent)]" %>
             </button>
           </div>
         </div>
@@ -70,7 +70,7 @@
           <%= link_to "Theme", theme_path, class: "text-gray-600 hover:text-gray-800 block px-3 py-2 rounded-md text-base font-medium" %>
           <hr class="my-2"/>
           <%= link_to "Login", "#", class: "text-gray-600 hover:text-gray-800 block px-3 py-2 rounded-md text-base font-medium" %>
-          <%= link_to "Sign Up", "#", class: "bg-blue-500 hover:bg-blue-600 text-white block px-3 py-2 rounded-md text-base font-medium" %>
+          <%= link_to "Sign Up", "#", class: "bg-[var(--accent)] hover:opacity-90 text-white block px-3 py-2 rounded-md text-base font-medium" %>
         </div>
       </div>
     </nav>
