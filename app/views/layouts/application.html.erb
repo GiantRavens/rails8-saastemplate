@@ -17,8 +17,17 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
+    <%# Preload critical fonts to prevent FOUC %>
+    <%= preload_link_tag asset_path('outfit-regular.woff2'), as: :font, type: 'font/woff2' %>
+    <%= preload_link_tag asset_path('outfit-500.woff2'), as: :font, type: 'font/woff2' %>
+    <%= preload_link_tag asset_path('outfit-700.woff2'), as: :font, type: 'font/woff2' %>
+    <%= preload_link_tag asset_path('sf-pro-display_regular.woff2'), as: :font, type: 'font/woff2' %>
+    <%= preload_link_tag asset_path('sf-pro-display_medium.woff2'), as: :font, type: 'font/woff2' %>
+    <%= preload_link_tag asset_path('sf-pro-text_regular.woff2'), as: :font, type: 'font/woff2' %>
+
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
 
     <%# Live-reload script, only in development %>
@@ -28,7 +37,7 @@
   </head>
 
   <body class="flex flex-col min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-    <nav class="bg-white shadow-sm fixed top-0 left-0 w-full z-50" data-controller="navbar">
+        <nav class="bg-[var(--navbar-bg)] shadow-sm fixed top-0 left-0 w-full z-50" data-controller="navbar">
       <div class="container mx-auto px-5">
         <div class="flex items-center justify-between h-16">
           <!-- Left-aligned items -->
@@ -37,19 +46,19 @@
               <%= icon "cube", library: "fontawesome", type: "custom", variant: "solid", class: "h-8 w-8 text-[var(--accent)]" %>
               
 
-              <span class="font-semibold text-lg">Rails 8 SaaS Template</span>
+                            <span class="font-semibold text-lg text-[var(--navbar-fg)]">Rails 8 SaaS Template</span>
             <% end %>
           </div>
 
           <!-- Center-aligned items (hidden on mobile) -->
           <div class="hidden md:flex md:justify-center md:space-x-8">
-            <%= link_to "About", about_path, class: "text-gray-600 hover:text-gray-800 px-3 py-2 rounded-md text-sm font-medium" %>
-            <%= link_to "Theme", theme_path, class: "text-gray-600 hover:text-gray-800 px-3 py-2 rounded-md text-sm font-medium" %>
+                      <%= link_to "About", about_path, class: "text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)] px-3 py-2 rounded-md text-sm font-medium" %>
+                      <%= link_to "Theme", theme_path, class: "text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)] px-3 py-2 rounded-md text-sm font-medium" %>
           </div>
 
           <!-- Right-aligned items -->
           <div class="hidden md:flex items-center space-x-4">
-            <%= link_to "Login", "#", class: "text-gray-600 hover:text-gray-800 px-3 py-2 rounded-md text-sm font-medium" %>
+                      <%= link_to "Login", "#", class: "text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)] px-3 py-2 rounded-md text-sm font-medium" %>
             <%= link_to "Sign Up", "#", class: "bg-[var(--accent)] hover:opacity-90 text-white px-4 py-2 rounded-md text-sm font-medium" %>
           </div>
 
@@ -66,22 +75,22 @@
       <!-- Mobile menu, show/hide based on menu state. -->
       <div data-navbar-target="menu" class="md:hidden hidden">
         <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-          <%= link_to "About", about_path, class: "text-gray-600 hover:text-gray-800 block px-3 py-2 rounded-md text-base font-medium" %>
-          <%= link_to "Theme", theme_path, class: "text-gray-600 hover:text-gray-800 block px-3 py-2 rounded-md text-base font-medium" %>
+                    <%= link_to "About", about_path, class: "text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)] block px-3 py-2 rounded-md text-base font-medium" %>
+                    <%= link_to "Theme", theme_path, class: "text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)] block px-3 py-2 rounded-md text-base font-medium" %>
           <hr class="my-2"/>
-          <%= link_to "Login", "#", class: "text-gray-600 hover:text-gray-800 block px-3 py-2 rounded-md text-base font-medium" %>
+                    <%= link_to "Login", "#", class: "text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)] block px-3 py-2 rounded-md text-base font-medium" %>
           <%= link_to "Sign Up", "#", class: "bg-[var(--accent)] hover:opacity-90 text-white block px-3 py-2 rounded-md text-base font-medium" %>
         </div>
       </div>
     </nav>
     
-        <main class="container mx-auto mt-28 px-5 flex flex-grow">
+            <main class="container mx-auto mt-28 px-5 flex flex-grow pb-16">
       <%= yield %>
     </main>
 
-    <footer class="bg-gray-100 border-t border-gray-200 mt-auto">
+            <footer class="bg-[var(--footer-bg)] border-t border-[var(--border-color)] mt-auto">
       <div class="container mx-auto px-5 py-6 text-center">
-        <p class="text-gray-600 text-sm">&copy; <%= Time.now.year %> Rails 8 SaaS Template. All Rights Reserved.</p>
+                        <p class="text-[var(--footer-fg)] text-sm">&copy; <%= Time.now.year %> Rails 8 SaaS Template. All Rights Reserved.</p>
       </div>
     </footer>
   </body>

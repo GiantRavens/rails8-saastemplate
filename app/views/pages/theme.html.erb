@@ -1,13 +1,10 @@
-<main class="px-10 py-12">
-  <div class="text-center">
-    <h1 class="h1">Theme Demonstration</h1>
-    <p class="lead mt-4">A demonstration of custom-styled components for this application.</p>
-  </div>
-
   <div class="mt-12 max-w-4xl mx-auto space-y-16">
 
     <!-- typography Section -->
     <section>
+      <h1 class="h1">Theme Demonstration</h1>
+    <p class="lead mt-4">A demonstration of custom-styled components for this application.</p>
+      
       <h2 class="h2 border-b">Typography</h2>
       <div class="mt-6 space-y-2">
 
@@ -85,12 +82,12 @@
         <div class="rounded-xl bg-green-100 p-4 shadow-sm" data-controller="alert">
           <div class="flex">
             <div class="flex-shrink-0"><%= icon "circle-check", library: "fontawesome", type: "custom", variant: "solid", class: "relative top-1 h-8 w-8 text-green-400" %></div>
-            <div class="ml-3 flex-1 md:flex md:justify-between">
+            <div class="ml-3 flex flex-1 items-start justify-between">
               <div class="text-sm text-green-700">
                 <p class="font-bold text-green-800">Success</p>
                 <p>This is a success message.</p>
               </div>
-              <div class="mt-2 text-sm md:ml-6 md:mt-0">
+              <div class="ml-4 flex-shrink-0">
                 <button type="button" data-action="click->alert#dismiss" class="whitespace-nowrap font-medium text-green-700 hover:text-green-600"><span class="sr-only">Dismiss</span><%= icon "xmark", library: "fontawesome", type: "custom", variant: "solid", class: "h-4 w-4" %></button>
               </div>
             </div>
@@ -99,12 +96,12 @@
         <div class="rounded-xl border border-blue-200 bg-blue-100 p-4 shadow-sm" data-controller="alert">
           <div class="flex">
             <div class="flex-shrink-0"><%= icon "circle-info", library: "fontawesome", type: "custom", variant: "solid", class: "relative top-1 h-8 w-8 text-blue-400" %></div>
-            <div class="ml-3 flex-1 md:flex md:justify-between">
+            <div class="ml-3 flex flex-1 items-start justify-between">
               <div class="text-sm text-blue-700">
                 <p class="font-bold text-blue-800">Information</p>
                 <p>This is an information message.</p>
               </div>
-              <div class="mt-2 text-sm md:ml-6 md:mt-0">
+              <div class="ml-4 flex-shrink-0">
                 <button type="button" data-action="click->alert#dismiss" class="whitespace-nowrap font-medium text-blue-700 hover:text-blue-600"><span class="sr-only">Dismiss</span><%= icon "xmark", library: "fontawesome", type: "custom", variant: "solid", class: "h-4 w-4" %></button>
               </div>
             </div>
@@ -113,12 +110,12 @@
         <div class="rounded-xl border border-yellow-200 bg-yellow-100 p-4 shadow-sm" data-controller="alert">
           <div class="flex">
             <div class="flex-shrink-0"><%= icon "triangle-exclamation", library: "fontawesome", type: "custom", variant: "solid", class: "relative top-1 h-8 w-8 text-yellow-400" %></div>
-            <div class="ml-3 flex-1 md:flex md:justify-between">
+            <div class="ml-3 flex flex-1 items-start justify-between">
               <div class="text-sm text-yellow-700">
                 <p class="font-bold text-yellow-800">Warning</p>
                 <p>This is a warning message.</p>
               </div>
-              <div class="mt-2 text-sm md:ml-6 md:mt-0">
+              <div class="ml-4 flex-shrink-0">
                 <button type="button" data-action="click->alert#dismiss" class="whitespace-nowrap font-medium text-yellow-700 hover:text-yellow-600"><span class="sr-only">Dismiss</span><%= icon "xmark", library: "fontawesome", type: "custom", variant: "solid", class: "h-4 w-4" %></button>
               </div>
             </div>
@@ -127,12 +124,12 @@
         <div class="rounded-xl border border-red-200 bg-red-100 p-4 shadow-sm" data-controller="alert">
           <div class="flex">
                         <div class="flex-shrink-0"><%= icon "circle-xmark", library: "fontawesome", type: "custom", variant: "solid", class: "relative top-1 h-8 w-8 text-red-400" %></div>
-            <div class="ml-3 flex-1 md:flex md:justify-between">
+            <div class="ml-3 flex flex-1 items-start justify-between">
               <div class="text-sm text-red-700">
                 <p class="font-bold text-red-800">Error</p>
                 <p>This is an error message.</p>
               </div>
-              <div class="mt-2 text-sm md:ml-6 md:mt-0">
+              <div class="ml-4 flex-shrink-0">
                 <button type="button" data-action="click->alert#dismiss" class="whitespace-nowrap font-medium text-red-700 hover:text-red-600"><span class="sr-only">Dismiss</span><%= icon "xmark", library: "fontawesome", type: "custom", variant: "solid", class: "h-4 w-4" %></button>
               </div>
             </div>
@@ -249,6 +246,50 @@
       </form>
     </section>
 
+    <!-- font testing section -->
+    <section>
+      <h2 class="h2 border-b">Font Testing</h2>
+      <div class="mt-6 space-y-4">
+        <p class="text-xl font-normal">This is default text using Tailwind's default sans font.</p>
+        <p class="text-xl font-normal" style="font-family: 'Outfit', sans-serif;">
+          This text uses the Outfit font.
+        </p>
+        <p class="text-xl font-thin" style="font-family: 'Outfit', sans-serif;">
+          This text uses the Outfit font with thin weight.
+        </p>
+        <p class="text-xl font-extralight" style="font-family: 'Outfit', sans-serif;">
+          This text uses the Outfit font with extralight weight.
+        </p>
+        <p class="text-xl font-light" style="font-family: 'Outfit', sans-serif;">
+          This text uses the Outfit font with light weight.
+        </p>
+        <p class="text-xl font-normal" style="font-family: 'Outfit', sans-serif;">
+          This text uses the Outfit font with normal weight.
+        </p>
+        <p class="text-xl font-medium" style="font-family: 'Outfit', sans-serif;">
+          This text uses the Outfit font with medium weight.
+        </p>
+        <p class="text-xl font-semibold" style="font-family: 'Outfit', sans-serif;">
+          This text uses the Outfit font with semibold weight.
+        </p>
+        <p class="text-xl font-bold" style="font-family: 'Outfit', sans-serif;">
+          This text uses the Outfit font with bold weight.
+        </p>
+        <p class="text-xl font-extrabold" style="font-family: 'Outfit', sans-serif;">
+          This text uses the Outfit font with extrabold weight.
+        </p>
+        <p class="text-xl font-black" style="font-family: 'Outfit', sans-serif;">
+          This text uses the Outfit font with black weight.
+        </p>
+        <p class="text-xl font-normal" style="font-family: 'SF Pro Display', sans-serif;">
+          This text uses the SF Pro Display font.
+        </p>
+        <p class="text-xl font-normal" style="font-family: 'SF Pro Text', sans-serif;">
+          This text uses the SF Pro Text font.
+        </p>
+      </div>
+    </section>
+
     <!-- buttons section -->
     <section>
       <h2 class="h2 border-b">Buttons</h2>
@@ -275,6 +316,4 @@
       </div>
 
     </section>
-
   </div>
-</main>
