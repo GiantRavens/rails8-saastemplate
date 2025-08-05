@@ -2,22 +2,22 @@ require "test_helper"
 
 class PagesControllerTest < ActionDispatch::IntegrationTest
   test "should get home" do
-    get pages_home_url
+    get root_url
     assert_response :success
   end
 
   test "should get welcome" do
-    get pages_welcome_url
+    get welcome_url
     assert_response :success
   end
 
   test "should get about" do
-    get pages_about_url
+    get about_url
     assert_response :success
   end
 
   test "should get theme" do
-    get pages_theme_url
+    get theme_url
     assert_response :success
   end
 end

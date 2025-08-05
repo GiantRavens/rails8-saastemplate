@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 512 512">
+  <!-- Generator: Adobe Illustrator 29.7.1, SVG Export Plug-In . SVG Version: 2.1.1 Build 8)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #447dfc;
+      }
+    </style>
+  </defs>
+  <path class="st0" d="M224.3-2.5c19.8-11.4,44.2-11.4,64,0l175.9,101.5c19.8,11.4,32,32.6,32,55.4v203c0,22.9-12.2,44-32,55.4l-175.9,101.7c-19.8,11.4-44.2,11.4-64,0l-175.8-101.5c-19.8-11.4-32-32.6-32-55.4v-203c0-22.9,12.2-44,32-55.4L224.3-2.5ZM432.1,357.5v-166.1l-143.8,83v166.1l143.8-83h0Z"/>
+</svg>

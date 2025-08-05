@@ -23,7 +23,7 @@ gem "tailwindcss-rails"
 gem "stimulus-rails"
 gem "rails_icons"
 
-#storage
+# storage
 # gem "image_processing", "~> 1.2"
 
 # JSON
@@ -31,7 +31,6 @@ gem "jbuilder"
 
 # deployment
 gem "kamal", require: false
-
 
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
@@ -41,9 +40,8 @@ end
 
 group :development do
   gem "web-console"
-  gem "guard"
-  gem "guard-compat"
-  gem "guard-livereload", require: false
+  gem "htmlbeautifier"
+  gem "rails_live_reload"
 end
 
 group :test do

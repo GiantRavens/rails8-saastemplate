@@ -1,13 +1,12 @@
 Rails.application.routes.draw do
-   
   # map pages directly
-  get "welcome" => "pages#welcome"
-  get "about" => "pages#about"
-  get "theme" => "pages#theme"
-  
+  get "welcome", to: "pages#welcome", as: :welcome
+  get "about", to: "pages#about", as: :about
+  get "theme", to: "pages#theme", as: :theme
+
   # fall through to root
   root "pages#home"
-  
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
