@@ -1,6 +1,6 @@
 <% content_for :title, "Theme" %>
 <% content_for :description, "A showcase of the application's visual theme and components." %>
-<div class="mt-12 max-w-4xl mx-auto space-y-16">
+<div class="cont-wide">
   <!-- Color Palette Section -->
   <!-- typography Section -->
   <section>
@@ -8,14 +8,14 @@
     <p class="lead mt-4">A demonstration of custom-styled components for this application.</p>
     <section>
       <h2 class="h2 border-b">Color Palette</h2>
-      <div class="mt-6 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+      <div class="grid grid-cols-2 gap-6 mt-6 md:grid-cols-4 lg:grid-cols-5">
         <div class="text-center">
           <div class="w-full h-24 rounded-lg shadow-md" style="background-color: var(--bg);"></div>
           <p class="mt-2 text-sm font-medium text-gray-900">Background</p>
           <p class="text-xs text-gray-500">--bg</p>
         </div>
         <div class="text-center">
-          <div class="w-full h-24 rounded-lg shadow-md flex items-center justify-center" style="background-color: var(--fg);">
+          <div class="flex items-center justify-center w-full h-24 rounded-lg shadow-md" style="background-color: var(--fg);">
             <span class="text-white text-xs">Sample</span>
           </div>
           <p class="mt-2 text-sm font-medium text-gray-900">Foreground</p>
@@ -37,7 +37,7 @@
           <p class="text-xs text-gray-500">--footer-bg</p>
         </div>
         <div class="text-center">
-          <div class="w-full h-24 rounded-lg shadow-md flex items-center justify-center" style="background-color: var(--footer-fg);">
+          <div class="flex items-center justify-center w-full h-24 rounded-lg shadow-md" style="background-color: var(--footer-fg);">
             <span class="text-white text-xs">Sample</span>
           </div>
           <p class="mt-2 text-sm font-medium text-gray-900">Footer FG</p>
@@ -49,21 +49,21 @@
           <p class="text-xs text-gray-500">--navbar-bg</p>
         </div>
         <div class="text-center">
-          <div class="w-full h-24 rounded-lg shadow-md flex items-center justify-center" style="background-color: var(--navbar-fg);">
+          <div class="flex items-center justify-center w-full h-24 rounded-lg shadow-md" style="background-color: var(--navbar-fg);">
             <span class="text-white text-xs">Sample</span>
           </div>
           <p class="mt-2 text-sm font-medium text-gray-900">Navbar FG</p>
           <p class="text-xs text-gray-500">--navbar-fg</p>
         </div>
         <div class="text-center">
-          <div class="w-full h-24 rounded-lg shadow-md flex items-center justify-center" style="background-color: var(--navbar-link-fg);">
+          <div class="flex items-center justify-center w-full h-24 rounded-lg shadow-md" style="background-color: var(--navbar-link-fg);">
             <span class="text-white text-xs">Sample</span>
           </div>
           <p class="mt-2 text-sm font-medium text-gray-900">Navbar Link</p>
           <p class="text-xs text-gray-500">--navbar-link-fg</p>
         </div>
         <div class="text-center">
-          <div class="w-full h-24 rounded-lg shadow-md flex items-center justify-center" style="background-color: var(--navbar-link-hover-fg);">
+          <div class="flex items-center justify-center w-full h-24 rounded-lg shadow-md" style="background-color: var(--navbar-link-hover-fg);">
             <span class="text-white text-xs">Sample</span>
           </div>
           <p class="mt-2 text-sm font-medium text-gray-900">Navbar Link Hover</p>
@@ -95,11 +95,11 @@
     </div>
     <div class="mt-6">
       <h3 class="h3">Lists</h3>
-      <ul class="list-disc space-y-0 pl-6 mt-4 ml-2">
+      <ul class="pl-6 mt-4 ml-2 space-y-0 list-disc">
         <li>Unordered list item one.</li>
         <li>Unordered list item two.</li>
       </ul>
-      <ol class="list-decimal space-y-0 pl-6 mt-4 ml-2.5">
+      <ol class="pl-6 mt-4 ml-2.5 space-y-0 list-decimal">
         <li>Ordered list item one.</li>
         <li>Ordered list item two.</li>
       </ol>
@@ -118,173 +118,189 @@
       </div>
       <div>
         <h3 class="h3">Blockquote</h3>
-        <blockquote class="mt-4 border-l-4 border-gray-300 pl-4 italic text-gray-700">
+        <blockquote class="cont-xskinny mt-4 border-l-4 border-gray-300 pl-4 italic text-gray-700">
           <p>"It's not a bug, it's an undocumented feature."</p>
           <cite class="mt-2 block text-right text-sm not-italic">— Anonymous Developer</cite>
         </blockquote>
       </div>
       <div>
         <h3 class="h3">Code Block</h3>
-        <pre class="mt-2 rounded-lg bg-gray-800 p-4 text-white text-sm overflow-x-auto"><code><span class="text-pink-400">body</span> {
+        <pre class="overflow-x-auto p-4 mt-2 rounded-lg bg-gray-800 text-sm text-white"><code><span class="text-pink-400">body</span> {
   <span class="text-cyan-300">color</span>: <span class="text-red-500">red</span>;
 }</code></pre>
       </div>
     </div>
   </section>
   <!-- alerts section -->
-  <section>
-    <h2 class="h2 border-b">Alerts and Notices</h2>
+  <h2 class="h2 border-b">Alerts and Notices</h2>
     <div class="mt-6 space-y-4">
-      <div class="rounded-xl bg-green-100 p-4 shadow-sm" data-controller="alert">
-        <div class="flex">
-          <div class="flex-shrink-0"><%= icon "circle-check", library: "fontawesome", type: "custom", variant: "solid", class: "relative top-1 h-8 w-8 text-green-400" %></div>
-          <div class="ml-3 flex flex-1 items-start justify-between">
-            <div class="text-sm text-green-700">
-              <p class="font-bold text-green-800">Success</p>
-              <p>This is a success message.</p>
-            </div>
-            <div class="ml-4 flex-shrink-0">
-              <button type="button" data-action="click->alert#dismiss" class="whitespace-nowrap font-medium text-green-700 hover:text-green-600"><span class="sr-only">Dismiss</span><%= icon "xmark", library: "fontawesome", type: "custom", variant: "solid", class: "h-4 w-4" %></button>
-            </div>
-          </div>
+  <section class="cont-skinny space-y-4">
+
+    <div class="alert alert-info relative" data-controller="alert" role="alert">
+      <div class="flex items-center gap-4">
+        <span class="text-blue-600">
+          <%= icon "circle-info", library: :fontawesome, type: "custom", variant: :solid, class: "h-10 w-10" %>
+        </span>
+        <div class="flex-1">
+          <strong class="alert-title">Just so you know</strong>
+          <p class="alert-description">Your product is now available for purchase.</p>
         </div>
       </div>
-      <div class="rounded-xl border border-blue-200 bg-blue-100 p-4 shadow-sm" data-controller="alert">
-        <div class="flex">
-          <div class="flex-shrink-0"><%= icon "circle-info", library: "fontawesome", type: "custom", variant: "solid", class: "relative top-1 h-8 w-8 text-blue-400" %></div>
-          <div class="ml-3 flex flex-1 items-start justify-between">
-            <div class="text-sm text-blue-700">
-              <p class="font-bold text-blue-800">Information</p>
-              <p>This is an information message.</p>
-            </div>
-            <div class="ml-4 flex-shrink-0">
-              <button type="button" data-action="click->alert#dismiss" class="whitespace-nowrap font-medium text-blue-700 hover:text-blue-600"><span class="sr-only">Dismiss</span><%= icon "xmark", library: "fontawesome", type: "custom", variant: "solid", class: "h-4 w-4" %></button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="rounded-xl border border-yellow-200 bg-yellow-100 p-4 shadow-sm" data-controller="alert">
-        <div class="flex">
-          <div class="flex-shrink-0"><%= icon "triangle-exclamation", library: "fontawesome", type: "custom", variant: "solid", class: "relative top-1 h-8 w-8 text-yellow-400" %></div>
-          <div class="ml-3 flex flex-1 items-start justify-between">
-            <div class="text-sm text-yellow-700">
-              <p class="font-bold text-yellow-800">Warning</p>
-              <p>This is a warning message.</p>
-            </div>
-            <div class="ml-4 flex-shrink-0">
-              <button type="button" data-action="click->alert#dismiss" class="whitespace-nowrap font-medium text-yellow-700 hover:text-yellow-600"><span class="sr-only">Dismiss</span><%= icon "xmark", library: "fontawesome", type: "custom", variant: "solid", class: "h-4 w-4" %></button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="rounded-xl border border-red-200 bg-red-100 p-4 shadow-sm" data-controller="alert">
-        <div class="flex">
-          <div class="flex-shrink-0"><%= icon "circle-xmark", library: "fontawesome", type: "custom", variant: "solid", class: "relative top-1 h-8 w-8 text-red-400" %></div>
-          <div class="ml-3 flex flex-1 items-start justify-between">
-            <div class="text-sm text-red-700">
-              <p class="font-bold text-red-800">Error</p>
-              <p>This is an error message.</p>
-            </div>
-            <div class="ml-4 flex-shrink-0">
-              <button type="button" data-action="click->alert#dismiss" class="whitespace-nowrap font-medium text-red-700 hover:text-red-600"><span class="sr-only">Dismiss</span><%= icon "xmark", library: "fontawesome", type: "custom", variant: "solid", class: "h-4 w-4" %></button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <button type="button" data-action="click->alert#close" class="absolute top-2 right-2 p-1.5 rounded-lg bg-transparent text-gray-400 hover:bg-gray-200 hover:text-gray-900">
+        <span class="sr-only">Dismiss</span>
+        <%= icon "xmark", library: :fontawesome, type: "custom", variant: :solid, class: "h-5 w-5" %>
+      </button>
     </div>
+
+    <div class="alert alert-success relative" data-controller="alert">
+      <div class="flex items-center gap-4">
+        <span class="text-green-600">
+          <%= icon "check-circle", library: :fontawesome, type: "custom", variant: :solid, class: "h-10 w-10" %>
+        </span>
+        <div class="flex-1">
+          <strong class="alert-title">Changes saved</strong>
+          <p class="alert-description">Your product changes have been saved.</p>
+        </div>
+      </div>
+      <button type="button" class="absolute top-2 right-2 p-1.5 rounded-lg bg-transparent text-gray-400 hover:bg-gray-200 hover:text-gray-900" data-action="click->alert#close">
+        <span class="sr-only">Dismiss</span>
+        <%= icon "xmark", library: :fontawesome, type: "custom", variant: :solid, class: "h-5 w-5" %>
+      </button>
+    </div>
+
+    <div class="alert alert-warning relative" data-controller="alert">
+      <div class="flex items-center gap-4">
+        <span class="text-yellow-600">
+          <%= icon "triangle-exclamation", library: :fontawesome, type: "custom", variant: :solid, class: "h-10 w-10" %>
+        </span>
+        <div class="flex-1">
+          <strong class="alert-title">Warning</strong>
+          <p class="alert-description">Your product is about to expire.</p>
+        </div>
+      </div>
+      <button type="button" data-action="click->alert#close" class="absolute top-2 right-2 p-1.5 rounded-lg bg-transparent text-gray-400 hover:bg-gray-200 hover:text-gray-900">
+        <span class="sr-only">Dismiss</span>
+        <%= icon "xmark", library: :fontawesome, type: "custom", variant: :solid, class: "h-5 w-5" %>
+      </button>
+    </div>
+
+    <div class="alert alert-error relative" data-controller="alert" role="alert">
+      <div class="flex items-center gap-4">
+        <span class="text-red-600">
+          <%= icon "circle-xmark", library: :fontawesome, type: "custom", variant: :solid, class: "h-10 w-10" %>
+        </span>
+        <div class="flex-1">
+          <strong class="alert-title">Something went wrong</strong>
+          <p class="alert-description">Your product couldn't be saved, please try again.</p>
+        </div>
+      </div>
+      <button type="button" data-action="click->alert#close" class="absolute top-2 right-2 p-1.5 rounded-lg bg-transparent text-gray-400 hover:bg-gray-200 hover:text-gray-900">
+        <span class="sr-only">Dismiss</span>
+        <%= icon "xmark", library: :fontawesome, type: "custom", variant: :solid, class: "h-5 w-5" %>
+      </button>
+    </div>
+
   </section>
-  <!-- forms section -->
-  <section>
-    <h2 class="h2 border-b">Forms</h2>
+  </section>
+  
+<!-- forms section -->
+ <h2 class="h2 border-b">Forms</h2>
+  <section class="cont-skinny">
+    
     <form class="mt-6 space-y-8">
-      <fieldset class="border border-gray-300 rounded-md p-6 pt-4 space-y-4">
-        <legend class="text-base font-medium text-gray-900 px-2 -ml-2">Inputs</legend>
-        <div>
-          <label for="input-default" class="block text-sm font-medium text-gray-700">Default</label>
-          <input type="text" id="input-default" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="Jane Doe">
+      <fieldset class="form-fieldset">
+        <legend class="form-legend">Inputs</legend>
+        <div class="form-group">
+          <label for="input-default" class="form-label">Default</label>
+          <input type="text" id="input-default" class="form-input">
         </div>
-        <div>
-          <label for="input-helptext" class="block text-sm font-medium text-gray-700">With Help Text</label>
-          <input type="email" id="input-helptext" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="you@example.com">
-          <p class="mt-2 text-sm text-gray-500">Please enter your work email address.</p>
+        <div class="form-group">
+          <label for="input-helptext" class="form-label">With Help Text</label>
+          <input id="email" name="email" type="email" autocomplete="email" class="form-input">
+          <p class="form-help">Enter your work email address.</p>
         </div>
-        <div>
-          <label for="input-disabled" class="block text-sm font-medium text-gray-500">Disabled</label>
-          <input type="text" id="input-disabled" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm bg-gray-100 sm:text-sm" placeholder="Disabled" disabled>
+        <div class="form-group">
+          <label for="input-disabled" class="form-label">Disabled</label>
+          <input type="text" id="input-disabled" class="form-input" placeholder="Disabled" disabled>
         </div>
-        <div>
-          <label for="input-error" class="block text-sm font-medium text-red-700">With Error</label>
-          <input type="text" id="input-error" class="mt-1 block w-full rounded-md border-red-500 shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm" value="wrong.value">
-          <p class="mt-2 text-sm text-red-600">This value is incorrect.</p>
-        </div>
-      </fieldset>
-      <fieldset class="border border-gray-300 rounded-md p-6 pt-4 space-y-4">
-        <legend class="text-base font-medium text-gray-900 px-2 -ml-2">Textarea</legend>
-        <div>
-          <label for="textarea-default" class="block text-sm font-medium text-gray-700">Default</label>
-          <textarea id="textarea-default" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="Tell us about yourself..."></textarea>
+        <div class="form-group">
+          <label for="input-error" class="form-label is-error">With Error</label>
+          <input type="text" id="input-error" class="form-input is-error" value="wrong.value">
+          <p class="form-help is-error">This value is incorrect.</p>
         </div>
       </fieldset>
-      <fieldset class="border border-gray-300 rounded-md p-6 pt-4 space-y-4">
-        <legend class="text-base font-medium text-gray-900 px-2 -ml-2">Select Menus</legend>
-        <div>
-          <label for="select-default" class="block text-sm font-medium text-gray-700">Default</label>
-          <select id="select-default" class="mt-1 block w-full rounded-md border-gray-300 py-2 pl-3 pr-10 text-base focus:border-blue-500 focus:outline-none focus:ring-blue-500 sm:text-sm">
+
+      <fieldset class="form-fieldset">
+        <legend class="form-legend">Textarea</legend>
+        <div class="form-group">
+          <label for="textarea-default" class="form-label">Default</label>
+          <textarea id="about" name="about" rows="3" class="form-textarea"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-fieldset">
+        <legend class="form-legend">Select Menu</legend>
+        <div class="form-group">
+          <label for="select-default" class="form-label">Default</label>
+          <select id="country" name="country" autocomplete="country-name" class="form-select">
             <option>United States</option>
             <option selected>Canada</option>
             <option>Mexico</option>
           </select>
         </div>
       </fieldset>
-      <fieldset class="border border-gray-300 rounded-md p-6 pt-4 space-y-4">
-        <legend class="text-base font-medium text-gray-900 px-2 -ml-2">Checkboxes</legend>
-        <div class="space-y-2">
+
+      <fieldset class="form-fieldset">
+        <legend class="form-legend">Checkboxes</legend>
+        <div class="form-group">
           <div class="relative flex items-start">
-            <div class="flex h-5 items-center">
-              <input id="check-comments" type="checkbox" class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+            <div class="flex h-6 items-center">
+              <input id="check-comments" name="check-comments" type="checkbox" class="form-checkbox">
             </div>
             <div class="ml-3 text-sm">
-              <label for="check-comments" class="font-medium text-gray-700">Comments</label>
-              <p class="text-gray-500">Get notified when someones posts a comment on a posting.</p>
+              <label for="check-comments" class="form-label">Comments</label>
+              <p class="form-help">Get notified when someones posts a comment on a posting.</p>
             </div>
           </div>
           <div class="relative flex items-start">
-            <div class="flex h-5 items-center">
-              <input id="check-offers" type="checkbox" class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500" checked>
+            <div class="flex h-6 items-center">
+              <input id="check-offers" name="check-offers" type="checkbox" class="form-checkbox" checked>
             </div>
             <div class="ml-3 text-sm">
-              <label for="check-offers" class="font-medium text-gray-700">Offers</label>
-              <p class="text-gray-500">Get notified when a candidate accepts or rejects an offer.</p>
+              <label for="check-offers" class="form-label">Offers</label>
+              <p class="form-help">Get notified when a candidate accepts or rejects an offer.</p>
             </div>
           </div>
         </div>
       </fieldset>
-      <fieldset class="border border-gray-300 rounded-md p-6 pt-4 space-y-4">
-        <legend class="text-base font-medium text-gray-900 px-2 -ml-2">Radio Groups</legend>
-        <div class="space-y-2">
+
+      <fieldset class="form-fieldset">
+        <legend class="form-legend">Radio Buttons</legend>
+        <div class="form-group">
           <div class="flex items-center">
-            <input id="radio-everything" name="push-notifications" type="radio" class="h-4 w-4 border-gray-300 text-blue-600 focus:ring-blue-500">
-            <label for="radio-everything" class="ml-3 block text-sm font-medium text-gray-700">Everything</label>
+            <input id="radio-everything" name="push-notifications" type="radio" class="form-radio">
+            <label for="radio-everything" class="ml-3 form-label">Everything</label>
           </div>
           <div class="flex items-center">
-            <input id="radio-email" name="push-notifications" type="radio" class="h-4 w-4 border-gray-300 text-blue-600 focus:ring-blue-500" checked>
-            <label for="radio-email" class="ml-3 block text-sm font-medium text-gray-700">Same as email</label>
+            <input id="radio-email" name="push-notifications" type="radio" class="form-radio" checked>
+            <label for="radio-email" class="ml-3 form-label">Same as email</label>
           </div>
           <div class="flex items-center">
-            <input id="radio-none" name="push-notifications" type="radio" class="h-4 w-4 border-gray-300 text-blue-600 focus:ring-blue-500">
-            <label for="radio-none" class="ml-3 block text-sm font-medium text-gray-700">No push notifications</label>
+            <input id="radio-none" name="push-notifications" type="radio" class="form-radio">
+            <label for="radio-none" class="ml-3 form-label">No push notifications</label>
           </div>
         </div>
       </fieldset>
-      <fieldset class="border border-gray-300 rounded-md p-6 pt-4">
-        <legend class="text-base font-medium text-gray-900 px-2 -ml-2">File Upload</legend>
-        <div class="mt-1 flex justify-center rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6">
+
+      <fieldset class="form-fieldset">
+        <legend class="form-legend">File Upload</legend>
+        <div class="form-file-upload">
           <div class="space-y-1 text-center">
             <%= icon "arrow-up-from-bracket", library: "fontawesome", type: "custom", variant: "solid", class: "mx-auto h-12 w-12 text-gray-400" %>
             <div class="flex text-sm text-gray-600">
-              <label for="file-upload" class="relative cursor-pointer rounded-md bg-white font-medium text-blue-600 focus-within:outline-none focus-within:ring-2 focus-within:ring-blue-500 focus-within:ring-offset-2 hover:text-blue-500">
+              <label for="file-upload" class="form-file-upload-label">
                 <span>Upload a file</span>
-                <input id="file-upload" name="file-upload" type="file" class="sr-only">
+                <input id="file-upload" name="file-upload" type="file" class="form-file-upload-input">
               </label>
               <p class="pl-1">or drag and drop</p>
             </div>
@@ -341,25 +357,29 @@
   <section>
     <h2 class="h2 border-b">Buttons</h2>
     <div class="mt-6 space-x-4">
-      <button class="bg-[var(--accent)] hover:opacity-80 text-white font-bold py-2 px-4 rounded-lg">
+      <button class="btn btn-cta">
         Call to Action
       </button>
-      <button class="bg-red-600  hover:opacity-80 text-white font-bold rounded-full py-2 pr-5 pl-4">
-        <%= icon "xmark", library: "fontawesome", type: "custom", variant: "solid", class: "inline h-4 w-4 text-white relative bottom-0.25" %>
+      <button class="btn btn-danger">
+        <%= icon "xmark", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-4 w-4 bottom-0.25 text-white" %>
         Destroy
       </button>
-      <button class="bg-gray-500  hover:opacity-80 text-white font-bold rounded-full py-2 pr-5 pl-4">
-        <%= icon "chevron-left", library: "fontawesome", type: "custom", variant: "solid", class: "inline h-4 w-4 text-white relative bottom-0.25" %>
+      <button class="btn btn-warning">
+        <%= icon "triangle-exclamation", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-4 w-4 bottom-0.25 text-white" %>
+        Warning
+      </button>
+      <button class="btn btn-back">
+        <%= icon "chevron-left", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-4 w-4 bottom-0.25 text-white" %>
         Back
       </button>
-      <button class="bg-gray-500  hover:opacity-80 text-white font-bold rounded-full py-2 pr-4 pl-5">
+      <button class="btn btn-forward">
         Forward
-        <%= icon "chevron-right", library: "fontawesome", type: "custom", variant: "solid", class: "inline h-4 w-4 text-white relative bottom-0.25" %>
+        <%= icon "chevron-right", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-4 w-4 bottom-0.25 text-white" %>
       </button>
     </div>
     <div class="mt-6 space-x-4">
-      <button class="bg-green-600  hover:opacity-80 text-white font-bold rounded-full w-full py-2 px-4">
-        <%= icon "check", library: "fontawesome", type: "custom", variant: "solid", class: "inline h-4 w-4 text-white relative bottom-0.25 mr-1" %>
+      <button class="btn btn-success w-full">
+        <%= icon "check", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-4 w-4 mr-1 bottom-0.25 text-white" %>
         Submit
       </button>
     </div>

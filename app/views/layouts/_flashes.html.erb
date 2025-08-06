@@ -1,0 +1,49 @@
+<div class="fixed top-20 right-5 z-50 w-full max-w-sm space-y-4">
+  <% flash.each do |type, message| %>
+    <% 
+      type = type.to_s
+      case type
+      when "notice"
+        alert_class = "alert-info"
+        icon_name = "circle-info"
+        icon_class = "text-blue-600"
+        title = "Just so you know"
+      when "success"
+        alert_class = "alert-success"
+        icon_name = "check-circle"
+        icon_class = "text-green-600"
+        title = "Changes saved"
+      when "alert", "error"
+        alert_class = "alert-error"
+        icon_name = "circle-xmark"
+        icon_class = "text-red-600"
+        title = "Something went wrong"
+      when "warning"
+        alert_class = "alert-warning"
+        icon_name = "triangle-exclamation"
+        icon_class = "text-yellow-600"
+        title = "Warning"
+      else
+        alert_class = "alert-info" # default
+        icon_name = "circle-info"
+        icon_class = "text-blue-600"
+        title = "Notification"
+      end
+    %>
+    <div class="alert <%= alert_class %> relative" data-controller="alert" role="alert">
+      <div class="flex items-center gap-4">
+        <span class="<%= icon_class %>">
+          <%= icon icon_name, library: :fontawesome, type: "custom", variant: :solid, class: "h-10 w-10" %>
+        </span>
+        <div class="flex-1">
+          <strong class="alert-title"><%= title %></strong>
+          <p class="alert-description"><%= message %></p>
+        </div>
+      </div>
+      <button type="button" data-action="click->alert#close" class="absolute top-2 right-2 p-1.5 rounded-lg bg-transparent text-gray-400 hover:bg-gray-200 hover:text-gray-900">
+        <span class="sr-only">Dismiss</span>
+        <%= icon "xmark", library: :fontawesome, type: "custom", variant: :solid, class: "h-5 w-5" %>
+      </button>
+    </div>
+  <% end %>
+</div>

@@ -9,6 +9,7 @@
   --font-family-outfit: "Outfit", sans-serif;
 }
 
+/* fonts */
 @font-face {
   font-family: 'SFProDisplay';
   src: url('sf-pro-display_regular.woff2') format('woff2');
@@ -44,99 +45,76 @@
 @font-face {
   font-family: 'Outfit';
   src: url('outfit-regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+  font-weight: 400; font-style: normal; font-display: swap;
 }
 
 @font-face {
   font-family: 'Outfit';
   src: url('outfit-100.woff2') format('woff2');
-  font-weight: 100;
-  font-style: normal;
-  font-display: swap;
+  font-weight: 100; font-style: normal; font-display: swap;
 }
 
 @font-face {
   font-family: 'Outfit';
   src: url('outfit-200.woff2') format('woff2');
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
+  font-weight: 200; font-style: normal; font-display: swap;
 }
 
 @font-face {
   font-family: 'Outfit';
   src: url('outfit-300.woff2') format('woff2');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
+  font-weight: 300; font-style: normal; font-display: swap;
 }
 
 @font-face {
   font-family: 'Outfit';
   src: url('outfit-500.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
+  font-weight: 500; font-style: normal; font-display: swap;
 }
 
 @font-face {
   font-family: 'Outfit';
   src: url('outfit-600.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
+  font-weight: 600; font-style: normal; font-display: swap;
 }
 
 @font-face {
   font-family: 'Outfit';
   src: url('outfit-700.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
+  font-weight: 700; font-style: normal; font-display: swap;
 }
 
 @font-face {
   font-family: 'Outfit';
   src: url('outfit-800.woff2') format('woff2');
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
+  font-weight: 800; font-style: normal; font-display: swap;
 }
 
 @font-face {
   font-family: 'Outfit';
   src: url('outfit-900.woff2') format('woff2');
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
+  font-weight: 900; font-style: normal; font-display: swap;
 }
 
 @font-face {
   font-family: 'SFProText';
   src: url('sf-pro-text_regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+  font-weight: 400; font-style: normal; font-display: swap;
 }
 
 @font-face {
   font-family: 'SFProText';
   src: url('sf-pro-text_medium.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
+  font-weight: 500; font-style: normal; font-display: swap;
 }
 
 @font-face {
   font-family: 'SFProText';
   src: url('sf-pro-text_semibold.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
+  font-weight: 600; font-style: normal; font-display: swap;
 }
 
+/* colors */
 @layer base {
   :root {
     --fg: theme('colors.slate.800'); /* text color */
@@ -152,26 +130,169 @@
   }
 }
 
+/* containers */
+.cont-wide {
+  @apply container mx-auto px-5;
+}
+.cont-skinny {
+  @apply max-w-4xl mx-auto px-5;
+}
+
+/* form components */
+.form-fieldset {
+  @apply border border-gray-300 rounded-md p-6 pt-4 space-y-4;
+}
+
+.form-legend {
+  @apply px-2 -ml-2 text-base font-medium text-gray-900;
+}
+
+.form-label {
+  @apply block text-sm font-medium text-gray-700;
+}
+
+.form-input {
+  @apply block w-full py-1.5 rounded-md border-0 shadow-sm ring-1 ring-inset ring-gray-300 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6;
+}
+
+.form-textarea {
+  @apply block w-full rounded-md border-0 py-1.5 shadow-sm ring-1 ring-inset ring-gray-300 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6;
+}
+
+.form-select {
+  @apply block w-full max-w-xs py-1.5 rounded-md border-0 shadow-sm ring-1 ring-inset ring-gray-300 text-gray-900 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6;
+}
+
+.form-checkbox {
+  @apply h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500;
+}
+
+.form-radio {
+  @apply h-4 w-4 border-gray-300 text-blue-600 focus:ring-blue-500;
+}
+
+.form-group {
+  @apply space-y-2;
+}
+
+.form-help {
+  @apply text-sm text-gray-500;
+}
+
+.form-input.is-error {
+  @apply border-red-500 text-red-700 placeholder:text-red-400 focus:ring-red-500;
+}
+
+.form-label.is-error {
+  @apply text-red-700;
+}
+
+.form-help.is-error {
+  @apply text-red-600;
+}
+
+.form-input:disabled {
+  @apply bg-gray-100 text-gray-500 border-gray-300;
+}
+
+.form-file-upload {
+  @apply mt-1 flex justify-center rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6;
+}
+
+.form-file-upload-label {
+  @apply relative rounded-md cursor-pointer bg-white font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-blue-500 focus-within:ring-offset-2;
+}
+
+.form-file-upload-input {
+  @apply sr-only;
+}
+
+/* typography */
 @layer components {
-  .h1 {
-    @apply text-4xl font-bold pt-5 tracking-tight;
+  .h1 { @apply pt-5 text-4xl font-bold tracking-tight; }
+  .h2 { @apply pt-5 text-3xl font-bold tracking-tight; }
+  .h3 { @apply pt-5 text-2xl font-bold tracking-tight; }
+  .h4 { @apply pt-6 text-xl font-bold tracking-tight; }
+  .h5 { @apply pt-6 text-lg font-semibold; }
+  .h6 { @apply pt-6 text-base font-semibold; }
+  .lead-para { @apply pb-2 text-xl font-normal leading-8; }
+
+  /* button components */
+  .btn { @apply py-2 px-4 font-bold hover:opacity-80; }
+  .btn-cta     { @apply rounded-lg bg-[var(--accent)] text-white; }
+  .btn-danger  { @apply rounded-full bg-red-600 text-white; }
+  .btn-warning { @apply rounded-full bg-yellow-500 text-white; }
+  .btn-back    { @apply rounded-full pr-5 pl-4 bg-gray-500 text-white; }
+  .btn-forward { @apply rounded-full pr-4 pl-5 bg-gray-500 text-white; }
+  .btn-success { @apply rounded-full bg-green-600 text-white; }
+
+  /* alert components */
+  .alert {
+    @apply p-4 border border-gray-100 rounded-xl shadow-sm;
   }
-  .h2 {
-    @apply text-3xl font-bold pt-5 tracking-tight;
+  .alert-title {
+    @apply font-bold;
   }
-  .h3 {
-    @apply text-2xl font-bold pt-5 tracking-tight;
+  .alert-description {
+    @apply text-sm;
   }
-  .h4 {
-    @apply text-xl font-bold pt-6 tracking-tight;
+  .alert-success {
+    @apply bg-green-100;
   }
-  .h5 {
-    @apply text-lg font-semibold pt-6;
+  .alert-success .alert-title {
+    @apply text-green-800;
   }
-  .h6 {
-    @apply text-base font-semibold pt-6;
+  .alert-success .alert-description {
+    @apply text-green-700;
   }
-  .lead-para {
-    @apply text-xl font-normal leading-8 pb-2;
+
+  .alert-warning {
+    @apply bg-yellow-100;
+  }
+  .alert-warning .alert-title {
+    @apply text-yellow-800;
+  }
+  .alert-warning .alert-description {
+    @apply text-yellow-700;
+  }
+
+  .alert-info {
+    @apply bg-blue-100;
+  }
+  .alert-info .alert-title {
+    @apply text-blue-800;
+  }
+  .alert-info .alert-description {
+    @apply text-blue-700;
+  }
+
+  .alert-error {
+    @apply bg-red-100;
+  }
+  .alert-error .alert-title {
+    @apply text-red-800;
+  }
+  .alert-error .alert-description {
+    @apply text-red-700;
+  }
+
+  .alert-dismiss-button {
+    @apply inline-flex p-1.5 rounded-full hover:opacity-60 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+
+  .alert-dismiss-button-success {
+    @apply bg-green-100 text-green-500 focus:ring-2 focus:ring-green-600 focus:ring-offset-2 focus:ring-offset-green-100;
+  }
+
+  .alert-dismiss-button-warning {
+    @apply bg-yellow-100 text-yellow-500 focus:ring-2 focus:ring-yellow-600 focus:ring-offset-2 focus:ring-offset-yellow-100;
+  }
+
+  .alert-dismiss-button-danger {
+    @apply bg-red-100 text-red-500 focus:ring-2 focus:ring-red-600 focus:ring-offset-2 focus:ring-offset-red-100;
+  }
+
+  .alert-dismiss-button-info {
+    @apply bg-blue-100 text-blue-500 focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 focus:ring-offset-blue-100;
   }
 }
