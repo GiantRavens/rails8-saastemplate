@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  namespace :admin do
+    resources :users
+    root to: 'dashboard#show'
+  end
   devise_for :users, controllers: {
     confirmations: "users/confirmations",
     passwords: "users/passwords",

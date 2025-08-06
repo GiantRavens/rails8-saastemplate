@@ -154,13 +154,7 @@
   }
 }
 
-/* containers */
-.cont-wide {
-  @apply container mx-auto px-5;
-}
-.cont-skinny {
-  @apply max-w-4xl mx-auto px-5;
-}
+
 
 /* form components */
 .form-fieldset {
@@ -172,7 +166,7 @@
 }
 
 .form-label {
-  @apply block text-sm font-medium text-gray-700;
+  @apply block pl-0.5 pb-0.5 text-sm font-semibold text-gray-800;
 }
 
 .form-input {
@@ -215,6 +209,10 @@
   @apply text-red-600;
 }
 
+.form-input-hint {
+  @apply pl-1 pt-1 italic text-sm text-gray-500;
+}
+
 .form-input:disabled {
   @apply bg-gray-100 text-gray-500 border-gray-300;
 }
@@ -233,6 +231,13 @@
 
 /* typography */
 @layer components {
+  /* containers */
+  .cont-wide {
+    @apply container mx-auto px-5;
+  }
+  .cont-skinny {
+    @apply max-w-4xl mx-auto px-5;
+  }
   .h1 {
     @apply pt-5 text-4xl font-bold tracking-tight;
   }

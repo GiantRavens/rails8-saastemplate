@@ -6,7 +6,7 @@
     <%= f.hidden_field :reset_password_token %>
 
     <div>
-      <%= f.label :password, "New password", class: 'form-label' %>
+      <%= f.label :password, "Enter your new password", class: 'form-label' %>
       <% if @minimum_password_length %>
         <p class="form-input-hint"><%= @minimum_password_length %> characters minimum</p>
       <% end %>
@@ -14,12 +14,12 @@
     </div>
 
     <div>
-      <%= f.label :password_confirmation, "Confirm new password", class: 'form-label' %>
+      <%= f.label :password_confirmation, "Confirm your new password", class: 'form-label' %>
       <%= f.password_field :password_confirmation, autocomplete: "new-password", class: 'form-input' %>
     </div>
 
     <div class="actions">
-      <%= f.submit "Change my password", class: 'btn btn-success w-full' %>
+      <%= f.submit "Update password", class: 'btn btn-success w-full' %>
     </div>
   <% end %>
 

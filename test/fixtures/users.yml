@@ -10,8 +10,9 @@
   encrypted_password = BCrypt::Password.create(password, cost: cost)
 %>
 
-one:
+regular_user:
   email: 'user_one@example.com'
+  is_appadmin: false
   encrypted_password: <%= encrypted_password %>
   firstname: 'User'
   lastname: 'One'
@@ -20,8 +21,9 @@ one:
   organization: 'Test Corp'
   confirmed_at: <%= Time.now %>
 
-two:
+admin_user:
   email: 'user_two@example.com'
+  is_appadmin: true
   encrypted_password: <%= encrypted_password %>
   firstname: 'User'
   lastname: 'Two'

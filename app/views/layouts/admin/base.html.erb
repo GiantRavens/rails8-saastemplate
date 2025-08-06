@@ -1,0 +1,9 @@
+<% content_for :head do %>
+  <%= stylesheet_link_tag "admin", "data-turbo-track": "reload" %>
+<% end %>
+
+<%= yield %>
+
+<% content_for :body_end do %>
+  <%= javascript_include_tag "admin" %>
+<% end %>

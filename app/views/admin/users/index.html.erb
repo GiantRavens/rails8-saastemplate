@@ -1,0 +1,39 @@
+<div class="cont-wide">
+  <div class="flex items-center justify-between mb-8">
+    <h1 class="h1">All Users</h1>
+    <%= link_to "New User", new_admin_user_path, class: "px-4 py-2 rounded-md bg-[var(--accent)] text-sm font-medium text-white hover:opacity-90" %>
+  </div>
+
+  <div class="overflow-x-auto bg-white rounded-lg shadow">
+    <table class="w-full text-sm text-left text-gray-200 dark:text-gray-600">
+      <thead class="text-xs text-gray-700 sentence-case bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+        <tr>
+          <th scope="col" class="px-6 py-3">Name</th>
+          <th scope="col" class="px-6 py-3">Email</th>
+          <th scope="col" class="px-6 py-3">Admin?</th>
+          <th scope="col" class="px-6 py-3"><span class="sr-only">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @users.each do |user| %>
+          <tr class="border-b odd:bg-white even:bg-gray-50 hover:bg-gray-100">
+            <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"><%= link_to user.full_name, admin_user_path(user), class: "text-blue-500 hover:underline" %></td>
+            <td class="px-6 py-4"><%= user.email %></td>
+            <td class="px-6 py-4"><%= user.is_appadmin? ? 'Yes' : 'No' %></td>
+            <td class="px-6 py-4 text-right space-x-2">
+              <%= link_to icon("pencil", library: "fontawesome", type: "custom", variant: "solid", class: "w-4 h-4 mr-1") + "Edit", edit_admin_user_path(user), class: "inline-flex items-center px-3 py-1.5 bg-gray-200 text-gray-800 text-sm font-medium rounded-md hover:bg-gray-300" %>
+              <%= link_to icon("xmark", library: "fontawesome", type: "custom", variant: "solid", class: "w-4 h-4 mr-1") + "Delete", admin_user_path(user), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "inline-flex items-center px-3 py-1.5 bg-red-600 text-white text-sm font-medium rounded-md hover:bg-red-700" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-8 text-center text-sm text-gray-700">
+    Showing <%= @users.size %> of <%= @pagy.count %> users
+  </div>
+  <div class="mt-2 flex justify-center">
+    <%== pagy_nav(@pagy) %>
+  </div>
+</div>

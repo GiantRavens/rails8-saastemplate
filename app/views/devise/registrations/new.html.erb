@@ -5,27 +5,27 @@
 
     <fieldset class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
       <div class="sm:col-span-3">
-        <%= f.label :firstname, class: 'form-label' %>
+        <%= f.label :firstname, "First Name", class: 'form-label' %>
         <%= f.text_field :firstname, autofocus: true, autocomplete: "given-name", class: 'form-input' %>
       </div>
 
       <div class="sm:col-span-3">
-        <%= f.label :lastname, class: 'form-label' %>
+        <%= f.label :lastname, "Last Name", class: 'form-label' %>
         <%= f.text_field :lastname, autocomplete: "family-name", class: 'form-input' %>
       </div>
 
       <div class="sm:col-span-3">
-        <%= f.label :nickname, class: 'form-label' %>
+        <%= f.label :nickname, "Nickname", class: 'form-label' %>
         <%= f.text_field :nickname, autocomplete: "nickname", class: 'form-input' %>
       </div>
 
       <div class="sm:col-span-3">
-        <%= f.label :organization, class: 'form-label' %>
+        <%= f.label :organization, "Organization", class: 'form-label' %>
         <%= f.text_field :organization, autocomplete: "organization", class: 'form-input' %>
       </div>
 
       <div class="sm:col-span-6">
-        <%= f.label :bio, class: 'form-label' %>
+        <%= f.label :bio, "Your User Bio", class: 'form-label' %>
         <%= f.text_area :bio, rows: 3, class: 'form-input' %>
         <p class="form-input-hint">Write a few sentences about yourself.</p>
       </div>

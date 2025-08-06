@@ -1,36 +1,36 @@
 <div class="cont-skinny">
-  <h2 class="h2 text-center">Edit Your Profile</h2>
+  <h2 class="h2 text-center">Edit Your Account Information</h2>
 
   <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "form-card" }) do |f| %>
     <fieldset class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
       <div class="sm:col-span-3">
-        <%= f.label :firstname, class: 'form-label' %>
+        <%= f.label :firstname, "First Name", class: 'form-label' %>
         <%= f.text_field :firstname, autofocus: true, autocomplete: "given-name", class: 'form-input' %>
       </div>
 
       <div class="sm:col-span-3">
-        <%= f.label :lastname, class: 'form-label' %>
+        <%= f.label :lastname, "Last Name", class: 'form-label' %>
         <%= f.text_field :lastname, autocomplete: "family-name", class: 'form-input' %>
       </div>
 
       <div class="sm:col-span-3">
-        <%= f.label :nickname, class: 'form-label' %>
+        <%= f.label :nickname, "Nickname", class: 'form-label' %>
         <%= f.text_field :nickname, autocomplete: "nickname", class: 'form-input' %>
       </div>
 
       <div class="sm:col-span-3">
-        <%= f.label :organization, class: 'form-label' %>
+        <%= f.label :organization, "Organization", class: 'form-label' %>
         <%= f.text_field :organization, autocomplete: "organization", class: 'form-input' %>
       </div>
 
       <div class="sm:col-span-6">
-        <%= f.label :bio, class: 'form-label' %>
+        <%= f.label :bio, "Your Bio", class: 'form-label' %>
         <%= f.text_area :bio, rows: 3, class: 'form-input' %>
         <p class="form-input-hint">Write a few sentences about yourself.</p>
       </div>
 
       <div class="sm:col-span-6">
-        <%= f.label :avatar, class: 'form-label' %>
+        <%= f.label :avatar, "Your Avatar Image", class: 'form-label' %>
         <div class="mt-1 flex items-center">
           <%#= image_tag(current_user.avatar.variant(resize_to_limit: [100, 100])) if current_user.avatar.attached? %>
           <%= f.file_field :avatar, class: 'form-input' %>
@@ -38,19 +38,19 @@
       </div>
 
       <div class="sm:col-span-6">
-        <%= f.label :email, class: 'form-label' %>
+        <%= f.label :email, "Your Organization Email Address", class: 'form-label' %>
         <%= f.email_field :email, autocomplete: "email", class: 'form-input' %>
       </div>
 
       <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
         <div class="sm:col-span-6 p-4 bg-yellow-100 text-yellow-800 rounded-lg">
-          Currently waiting confirmation for: <%= resource.unconfirmed_email %>
+          Currently waiting for account confirmation for: <%= resource.unconfirmed_email %>
         </div>
       <% end %>
 
       <div class="sm:col-span-6">
         <%= f.label :password, class: 'form-label' %>
-        <i class="text-sm text-gray-500">(leave blank if you don't want to change it)</i>
+        <i class="text-sm text-gray-500">(Leave blank if you don't want to change your password)</i>
         <%= f.password_field :password, autocomplete: "new-password", class: 'form-input' %>
         <% if @minimum_password_length %>
           <p class="form-input-hint"><%= @minimum_password_length %> characters minimum</p>
@@ -76,7 +76,7 @@
 
   <div class="mt-8 bg-white shadow-md rounded-lg p-8 border border-red-200">
     <h3 class="h3 text-red-700">Cancel my account</h3>
-    <p class="mt-2 text-sm text-gray-600">Unhappy with your account? You can permanently delete it below. This action cannot be undone.</p>
+    <p class="mt-2 text-sm text-gray-600">You can permanently delete your account below. This action cannot be undone.</p>
     <div class="mt-4">
       <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete, class: 'btn btn-danger w-full' %>
     </div>

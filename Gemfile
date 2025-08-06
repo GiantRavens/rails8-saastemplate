@@ -43,6 +43,7 @@ group :development, :test do
 end
 
 group :development do
+  gem "administration-zero"
   gem "web-console"
   gem "htmlbeautifier"
   gem "rails_live_reload"
@@ -55,3 +56,12 @@ group :test do
 end
 
 # Use the Puma web server in production
+# Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
+gem "bcrypt", "~> 3.1.7"
+# Use Pagy to add paginated results [https://github.com/ddnexus/pagy]
+gem "pagy", github: "ddnexus/pagy"
+# Use Ransack to enable the creation of search forms for your application [https://github.com/activerecord-hackery/ransack]
+gem "ransack"
+gem "simple_form"
+# Spreadsheet Architect is a library that allows you to create XLSX, ODS, or CSV spreadsheets super easily [https://github.com/westonganger/spreadsheet_architect]
+gem "spreadsheet_architect"

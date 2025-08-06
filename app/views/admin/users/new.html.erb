@@ -1,0 +1,20 @@
+<div class="cont-wide">
+  <!-- Breadcrumbs -->
+  <div class="mb-4 text-sm text-gray-500">
+    <%= link_to "Admin", admin_root_path, class: "hover:underline" %> &gt;
+    <%= link_to "Users", admin_users_path, class: "hover:underline" %> &gt;
+    <span class="font-semibold">New User</span>
+  </div>
+
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-8">
+    <h1 class="h1">Create New User</h1>
+  </div>
+
+  <!-- Form Card -->
+  <div class="bg-white rounded-lg shadow">
+    <div class="p-6">
+      <%= render 'form', user: @user %>
+    </div>
+  </div>
+</div>

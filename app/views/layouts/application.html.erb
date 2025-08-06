@@ -53,7 +53,10 @@
           <!-- Right-aligned items -->
           <div class="hidden md:flex items-center space-x-4">
             <% if user_signed_in? %>
-              <%= link_to "My Profile", edit_user_registration_path, class: "px-3 py-2 rounded-md text-sm font-medium text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)]" %>
+              <%= link_to "Account", edit_user_registration_path, class: "px-3 py-2 rounded-md text-sm font-medium text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)]" %>
+              <% if current_user.is_appadmin? %>
+                <%= link_to "Admin", admin_root_path, class: "px-3 py-2 rounded-md text-sm font-medium text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)]" %>
+              <% end %>
               <%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "px-4 py-2 rounded-md bg-[var(--accent)] text-sm font-medium text-white hover:opacity-90" %>
             <% else %>
               <%= link_to "Sign In", new_user_session_path, class: "px-3 py-2 rounded-md text-sm font-medium text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)]" %>
@@ -80,6 +83,9 @@
           <hr class="my-2"/>
           <% if user_signed_in? %>
             <%= link_to "My Profile", edit_user_registration_path, class: "block px-3 py-2 rounded-md text-base font-medium text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)]" %>
+            <% if current_user.is_appadmin? %>
+              <%= link_to "Admin", admin_root_path, class: "block px-3 py-2 rounded-md text-base font-medium text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)]" %>
+            <% end %>
             <%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "block w-full text-left px-3 py-2 rounded-md bg-[var(--accent)] text-base font-medium text-white hover:opacity-90" %>
           <% else %>
             <%= link_to "Sign In", new_user_session_path, class: "block px-3 py-2 rounded-md text-base font-medium text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)]" %>
@@ -99,5 +105,6 @@
         <p class="text-[var(--footer-fg)] text-sm">&copy; <%= Time.now.year %> <%= app_name %>. All Rights Reserved.</p>
       </div>
     </footer>
+    <%= yield :body_end %>
   </body>
 </html>

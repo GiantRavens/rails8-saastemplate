@@ -3,12 +3,12 @@
 
   <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "form-card" }) do |f| %>
     <div>
-      <%= f.label :email, class: 'form-label' %>
+      <%= f.label :email, "Your Organization Email Address", class: 'form-label' %>
       <%= f.email_field :email, autofocus: true, autocomplete: "email", class: 'form-input' %>
     </div>
 
     <div>
-      <%= f.label :password, class: 'form-label' %>
+      <%= f.label :password, "Password", class: 'form-label' %>
       <%= f.password_field :password, autocomplete: "current-password", class: 'form-input' %>
     </div>
 
