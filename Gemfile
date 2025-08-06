@@ -12,6 +12,9 @@ gem "bootsnap", require: false
 gem "pg", "~> 1.1"
 gem "uuid7"
 
+# authentication
+gem "devise"
+
 # server
 gem "puma", ">= 5.0"
 gem "turbo-rails"
@@ -47,6 +50,7 @@ end
 
 group :test do
   gem "capybara"
+  gem "simplecov", require: false
   gem "selenium-webdriver"
 end
 

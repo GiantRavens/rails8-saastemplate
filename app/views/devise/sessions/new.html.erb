@@ -1,0 +1,30 @@
+<div class="cont-skinny">
+  <h2 class="h2 text-center">Log In</h2>
+
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "form-card" }) do |f| %>
+    <div>
+      <%= f.label :email, class: 'form-label' %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: 'form-input' %>
+    </div>
+
+    <div>
+      <%= f.label :password, class: 'form-label' %>
+      <%= f.password_field :password, autocomplete: "current-password", class: 'form-input' %>
+    </div>
+
+    <% if devise_mapping.rememberable? %>
+      <div class="flex items-center">
+        <%= f.check_box :remember_me, class: 'form-checkbox' %>
+        <%= f.label :remember_me, class: 'ml-2 block text-sm text-gray-900' %>
+      </div>
+    <% end %>
+
+    <div class="actions">
+      <%= f.submit "Log in", class: 'btn btn-success w-full' %>
+    </div>
+  <% end %>
+
+  <div class="mt-6 text-center">
+    <%= render "devise/shared/links" %>
+  </div>
+</div>

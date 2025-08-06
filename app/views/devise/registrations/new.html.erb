@@ -1,0 +1,60 @@
+<div class="cont-skinny">
+  <h2 class="h2 text-center">Create Your Account</h2>
+
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "form-card" }) do |f| %>
+
+    <fieldset class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+      <div class="sm:col-span-3">
+        <%= f.label :firstname, class: 'form-label' %>
+        <%= f.text_field :firstname, autofocus: true, autocomplete: "given-name", class: 'form-input' %>
+      </div>
+
+      <div class="sm:col-span-3">
+        <%= f.label :lastname, class: 'form-label' %>
+        <%= f.text_field :lastname, autocomplete: "family-name", class: 'form-input' %>
+      </div>
+
+      <div class="sm:col-span-3">
+        <%= f.label :nickname, class: 'form-label' %>
+        <%= f.text_field :nickname, autocomplete: "nickname", class: 'form-input' %>
+      </div>
+
+      <div class="sm:col-span-3">
+        <%= f.label :organization, class: 'form-label' %>
+        <%= f.text_field :organization, autocomplete: "organization", class: 'form-input' %>
+      </div>
+
+      <div class="sm:col-span-6">
+        <%= f.label :bio, class: 'form-label' %>
+        <%= f.text_area :bio, rows: 3, class: 'form-input' %>
+        <p class="form-input-hint">Write a few sentences about yourself.</p>
+      </div>
+
+      <div class="sm:col-span-6">
+        <%= f.label :email, class: 'form-label' %>
+        <%= f.email_field :email, autocomplete: "email", class: 'form-input' %>
+      </div>
+
+      <div class="sm:col-span-6">
+        <%= f.label :password, class: 'form-label' %>
+        <% if @minimum_password_length %>
+          <em class="text-sm text-gray-500">(<%= @minimum_password_length %> characters minimum)</em>
+        <% end %>
+        <%= f.password_field :password, autocomplete: "new-password", class: 'form-input' %>
+      </div>
+
+      <div class="sm:col-span-6">
+        <%= f.label :password_confirmation, class: 'form-label' %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: 'form-input' %>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <%= f.submit "Sign up", class: 'btn btn-success w-full' %>
+    </div>
+  <% end %>
+
+  <div class="mt-6 text-center">
+    <%= render "devise/shared/links" %>
+  </div>
+</div>

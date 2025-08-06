@@ -1,4 +1,16 @@
 Rails.application.routes.draw do
+  devise_for :users, controllers: {
+    confirmations: "users/confirmations",
+    passwords: "users/passwords",
+    registrations: "users/registrations",
+    unlocks: "users/unlocks"
+  }, path_names: {
+    sign_in: "signin",
+    sign_out: "signout",
+    sign_up: "signup",
+    edit: "profile"
+  }, path: ""
+
   # map pages directly
   get "welcome", to: "pages#welcome", as: :welcome
   get "about", to: "pages#about", as: :about

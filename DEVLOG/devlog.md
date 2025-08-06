@@ -39,3 +39,13 @@ rails g controller pages home welcome about theme
   - Moved all favicon assets from the `public` directory into the `app/assets/images` directory.
   - Updated `app/views/layouts/application.html.erb` to use the `asset_path` helper, leveraging the asset pipeline for cache-busting.
   - This resolved issues with browsers aggressively caching old favicons.
+
+## 2025-08-06: Resolved LiveReload Connection Issues
+
+- **Problem**: Despite having `rails_live_reload` installed and configured, the browser console showed a persistent "Failed to load resource" error for `livereload.js`, preventing the feature from working.
+- **Troubleshooting**:
+  - Initially suspected Content Security Policy (CSP) issues and added rules to `config/environments/development.rb` to allow connections to the LiveReload server. This did not solve the problem.
+  - Attempted a full reinstallation of the `rails_live_reload` gem, including removing the initializer and the custom CSP rules to start from a clean slate.
+- **Solution**: The root cause was a manually added `<script>` tag for `livereload.js` in `app/views/layouts/application.html.erb`. This conflicted with the gem's automatic script injection mechanism.
+  - **Fix**: Removed the hardcoded script tag from the layout file, allowing the `rails_live_reload` middleware to handle the injection correctly.
+- **Outcome**: LiveReload now functions as expected, automatically refreshing the page when view or asset files are changed.

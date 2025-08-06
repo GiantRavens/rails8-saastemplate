@@ -11,122 +11,146 @@
 
 /* fonts */
 @font-face {
-  font-family: 'SFProDisplay';
-  src: url('sf-pro-display_regular.woff2') format('woff2');
+  font-family: "SFProDisplay";
+  src: url("sf-pro-display_regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'SFProDisplay';
-  src: url('sf-pro-display_medium.woff2') format('woff2');
+  font-family: "SFProDisplay";
+  src: url("sf-pro-display_medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'SFProDisplay';
-  src: url('sf-pro-display_semibold.woff2') format('woff2');
+  font-family: "SFProDisplay";
+  src: url("sf-pro-display_semibold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'SFProDisplay';
-  src: url('sf-pro-display_bold.woff2') format('woff2');
+  font-family: "SFProDisplay";
+  src: url("sf-pro-display_bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Outfit';
-  src: url('outfit-regular.woff2') format('woff2');
-  font-weight: 400; font-style: normal; font-display: swap;
+  font-family: "Outfit";
+  src: url("outfit-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'Outfit';
-  src: url('outfit-100.woff2') format('woff2');
-  font-weight: 100; font-style: normal; font-display: swap;
+  font-family: "Outfit";
+  src: url("outfit-100.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'Outfit';
-  src: url('outfit-200.woff2') format('woff2');
-  font-weight: 200; font-style: normal; font-display: swap;
+  font-family: "Outfit";
+  src: url("outfit-200.woff2") format("woff2");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'Outfit';
-  src: url('outfit-300.woff2') format('woff2');
-  font-weight: 300; font-style: normal; font-display: swap;
+  font-family: "Outfit";
+  src: url("outfit-300.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'Outfit';
-  src: url('outfit-500.woff2') format('woff2');
-  font-weight: 500; font-style: normal; font-display: swap;
+  font-family: "Outfit";
+  src: url("outfit-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'Outfit';
-  src: url('outfit-600.woff2') format('woff2');
-  font-weight: 600; font-style: normal; font-display: swap;
+  font-family: "Outfit";
+  src: url("outfit-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'Outfit';
-  src: url('outfit-700.woff2') format('woff2');
-  font-weight: 700; font-style: normal; font-display: swap;
+  font-family: "Outfit";
+  src: url("outfit-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'Outfit';
-  src: url('outfit-800.woff2') format('woff2');
-  font-weight: 800; font-style: normal; font-display: swap;
+  font-family: "Outfit";
+  src: url("outfit-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'Outfit';
-  src: url('outfit-900.woff2') format('woff2');
-  font-weight: 900; font-style: normal; font-display: swap;
+  font-family: "Outfit";
+  src: url("outfit-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'SFProText';
-  src: url('sf-pro-text_regular.woff2') format('woff2');
-  font-weight: 400; font-style: normal; font-display: swap;
+  font-family: "SFProText";
+  src: url("sf-pro-text_regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'SFProText';
-  src: url('sf-pro-text_medium.woff2') format('woff2');
-  font-weight: 500; font-style: normal; font-display: swap;
+  font-family: "SFProText";
+  src: url("sf-pro-text_medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'SFProText';
-  src: url('sf-pro-text_semibold.woff2') format('woff2');
-  font-weight: 600; font-style: normal; font-display: swap;
+  font-family: "SFProText";
+  src: url("sf-pro-text_semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
 }
 
 /* colors */
 @layer base {
   :root {
-    --fg: theme('colors.slate.800'); /* text color */
-    --bg: theme('colors.slate.50'); /* page background color */
-    --accent: theme('colors.blue.500'); /* accent color */
-    --border-color: theme('colors.slate.300');
-    --footer-bg: theme('colors.slate.200');
-    --footer-fg: theme('colors.slate.800');
-    --navbar-bg: theme('colors.slate.50');
-    --navbar-fg: theme('colors.slate.800');
-    --navbar-link-fg: theme('colors.slate.600');
-    --navbar-link-hover-fg: theme('colors.blue.800');
+    --fg: theme("colors.slate.800"); /* text color */
+    --bg: theme("colors.slate.50"); /* page background color */
+    --accent: theme("colors.blue.500"); /* accent color */
+    --border-color: theme("colors.slate.300");
+    --footer-bg: theme("colors.slate.200");
+    --footer-fg: theme("colors.slate.800");
+    --navbar-bg: theme("colors.slate.50");
+    --navbar-fg: theme("colors.slate.800");
+    --navbar-link-fg: theme("colors.slate.600");
+    --navbar-link-hover-fg: theme("colors.blue.800");
   }
 }
 
@@ -209,22 +233,54 @@
 
 /* typography */
 @layer components {
-  .h1 { @apply pt-5 text-4xl font-bold tracking-tight; }
-  .h2 { @apply pt-5 text-3xl font-bold tracking-tight; }
-  .h3 { @apply pt-5 text-2xl font-bold tracking-tight; }
-  .h4 { @apply pt-6 text-xl font-bold tracking-tight; }
-  .h5 { @apply pt-6 text-lg font-semibold; }
-  .h6 { @apply pt-6 text-base font-semibold; }
-  .lead-para { @apply pb-2 text-xl font-normal leading-8; }
+  .h1 {
+    @apply pt-5 text-4xl font-bold tracking-tight;
+  }
+  .h2 {
+    @apply pt-5 text-3xl font-bold tracking-tight;
+  }
+  .h3 {
+    @apply pt-5 text-2xl font-bold tracking-tight;
+  }
+  .h4 {
+    @apply pt-6 text-xl font-bold tracking-tight;
+  }
+  .h5 {
+    @apply pt-6 text-lg font-semibold;
+  }
+  .h6 {
+    @apply pt-6 text-base font-semibold;
+  }
+  .lead-para {
+    @apply pb-2 text-xl font-normal leading-8;
+  }
+
+  .form-card {
+    @apply space-y-6 mt-6 bg-gray-100 shadow-md rounded-lg p-8;
+  }
 
   /* button components */
-  .btn { @apply py-2 px-4 font-bold hover:opacity-80; }
-  .btn-cta     { @apply rounded-lg bg-[var(--accent)] text-white; }
-  .btn-danger  { @apply rounded-full bg-red-600 text-white; }
-  .btn-warning { @apply rounded-full bg-yellow-500 text-white; }
-  .btn-back    { @apply rounded-full pr-5 pl-4 bg-gray-500 text-white; }
-  .btn-forward { @apply rounded-full pr-4 pl-5 bg-gray-500 text-white; }
-  .btn-success { @apply rounded-full bg-green-600 text-white; }
+  .btn {
+    @apply py-2 px-4 font-bold hover:opacity-80;
+  }
+  .btn-cta {
+    @apply rounded-lg bg-[var(--accent)] text-white;
+  }
+  .btn-danger {
+    @apply rounded-full bg-red-600 text-white;
+  }
+  .btn-warning {
+    @apply rounded-full bg-yellow-500 text-white;
+  }
+  .btn-back {
+    @apply rounded-full pr-5 pl-4 bg-gray-500 text-white;
+  }
+  .btn-forward {
+    @apply rounded-full pr-4 pl-5 bg-gray-500 text-white;
+  }
+  .btn-success {
+    @apply rounded-full bg-green-600 text-white;
+  }
 
   /* alert components */
   .alert {

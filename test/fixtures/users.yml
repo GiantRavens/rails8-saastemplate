@@ -1,0 +1,31 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+<% require 'bcrypt' %>
+
+<% 
+  # Generate a valid encrypted password for the fixtures.
+  # Note: This is for testing purposes only.
+  password = "password"
+  # Use a low cost factor for tests to speed them up.
+  cost = ActiveModel::SecurePassword.min_cost ? BCrypt::Engine::MIN_COST : BCrypt::Engine.cost
+  encrypted_password = BCrypt::Password.create(password, cost: cost)
+%>
+
+one:
+  email: 'user_one@example.com'
+  encrypted_password: <%= encrypted_password %>
+  firstname: 'User'
+  lastname: 'One'
+  nickname: 'tester1'
+  bio: 'I am user one.'
+  organization: 'Test Corp'
+  confirmed_at: <%= Time.now %>
+
+two:
+  email: 'user_two@example.com'
+  encrypted_password: <%= encrypted_password %>
+  firstname: 'User'
+  lastname: 'Two'
+  nickname: 'tester2'
+  bio: 'I am user two.'
+  organization: 'Test Corp'
+  confirmed_at: <%= Time.now %>

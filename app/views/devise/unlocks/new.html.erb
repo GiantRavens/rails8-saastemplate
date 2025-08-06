@@ -1,0 +1,21 @@
+<div class="cont-skinny">
+  <h2 class="h2 text-center">Resend unlock instructions</h2>
+
+  <%= form_for(resource, as: resource_name, url: unlock_path(resource_name), html: { method: :post, class: "form-card" }) do |f| %>
+    <%# The global flash message partial will handle errors, so no need for this: %>
+    
+
+    <div>
+      <%= f.label :email, class: 'form-label' %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: 'form-input' %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Resend unlock instructions", class: 'btn btn-success w-full' %>
+    </div>
+  <% end %>
+
+  <div class="mt-6 text-center">
+    <%= render "devise/shared/links" %>
+  </div>
+</div>

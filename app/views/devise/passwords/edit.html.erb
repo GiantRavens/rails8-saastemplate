@@ -1,0 +1,29 @@
+<div class="cont-skinny">
+  <h2 class="h2 text-center">Change your password</h2>
+
+  <%= form_for(resource, as: resource_name, url: user_password_path, html: { method: :put, class: "form-card" }) do |f| %>
+
+    <%= f.hidden_field :reset_password_token %>
+
+    <div>
+      <%= f.label :password, "New password", class: 'form-label' %>
+      <% if @minimum_password_length %>
+        <p class="form-input-hint"><%= @minimum_password_length %> characters minimum</p>
+      <% end %>
+      <%= f.password_field :password, autofocus: true, autocomplete: "new-password", class: 'form-input' %>
+    </div>
+
+    <div>
+      <%= f.label :password_confirmation, "Confirm new password", class: 'form-label' %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", class: 'form-input' %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Change my password", class: 'btn btn-success w-full' %>
+    </div>
+  <% end %>
+
+  <div class="mt-6 text-center">
+    <%= render "devise/shared/links" %>
+  </div>
+</div>

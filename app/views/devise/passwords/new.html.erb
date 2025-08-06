@@ -1,0 +1,22 @@
+<div class="cont-skinny">
+  <h2 class="h2 text-center">Forgot your password?</h2>
+
+  <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "form-card" }) do |f| %>
+
+    <%# The global flash message partial will handle errors, so no need for this: %>
+    <%#= render "devise/shared/error_messages", resource: resource %>
+
+    <div>
+      <%= f.label :email, class: 'form-label' %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: 'form-input' %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Send me reset password instructions", class: 'btn btn-success w-full' %>
+    </div>
+  <% end %>
+
+  <div class="mt-6 text-center">
+    <%= render "devise/shared/links" %>
+  </div>
+</div>

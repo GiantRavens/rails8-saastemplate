@@ -5,7 +5,7 @@
   <!-- typography Section -->
   <section>
     <h1 class="h1">Theme Demonstration</h1>
-    <p class="lead mt-4">A demonstration of custom-styled components for this application.</p>
+    <p class="lead mt-4">A demonstration of custom-styled components for this application. Change settings in tailwind/application.css </p>
     <section>
       <h2 class="h2 border-b">Color Palette</h2>
       <div class="grid grid-cols-2 gap-6 mt-6 md:grid-cols-4 lg:grid-cols-5">
@@ -71,7 +71,7 @@
         </div>
       </div>
     </section>
-    <h2 class="h2 border-b">Typography</h2>
+    <h2 class="h2 border-b pt-12">Typography</h2>
     <div class="mt-6 space-y-2">
       <h1 class="h1">Title 1</h1>
       <p class="lead-para">A lead paragraph first that is sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur?</p>
@@ -107,7 +107,7 @@
   </section>
   <!-- content and media section -->
   <section>
-    <h2 class="h2 border-b">Content & Media</h2>
+    <h2 class="h2 border-b pt-12">Content & Media</h2>
     <div class="mt-6 space-y-6">
       <div>
         <h3 class="h3">Image & Caption</h3>
@@ -305,6 +305,26 @@
               <p class="pl-1">or drag and drop</p>
             </div>
             <p class="text-xs text-gray-500">PNG, JPG, GIF up to 10MB</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-fieldset">
+        <legend class="form-legend">Form Card</legend>
+        <p class="form-help">The <code>.form-card</code> component is used for self-contained forms, like sign-in or sign-up pages.</p>
+        <div class="form-card">
+          <div class="form-group">
+            <label for="card-email" class="form-label">Email address</label>
+            <input id="card-email" name="email" type="email" autocomplete="email" required class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label for="card-password" class="form-label">Password</label>
+            <input id="card-password" name="password" type="password" required class="form-input">
+          </div>
+
+          <div>
+            <button type="submit" class="btn btn-cta w-full">Sign in</button>
           </div>
         </div>
       </fieldset>
