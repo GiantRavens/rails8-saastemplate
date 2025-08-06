@@ -10,6 +10,7 @@ gem "bootsnap", require: false
 
 # database
 gem "pg", "~> 1.1"
+gem "uuid7"
 
 # server
 gem "puma", ">= 5.0"
@@ -48,3 +49,5 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+# Use the Puma web server in production

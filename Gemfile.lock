@@ -367,6 +367,8 @@ GEM
     unicode-emoji (4.0.4)
     uri (1.0.3)
     useragent (0.16.11)
+    uuid7 (0.2.0)
+      zeitwerk (~> 2.4)
     web-console (4.2.1)
       actionview (>= 6.0.0)
       activemodel (>= 6.0.0)
@@ -416,6 +418,7 @@ DEPENDENCIES
   tailwindcss-rails
   thruster
   turbo-rails
+  uuid7
   web-console
 
 RUBY VERSION
