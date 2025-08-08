@@ -8,6 +8,7 @@ export default class extends Controller {
     // If image already cached and complete, apply immediately
     if (this.hasImgTarget) {
       this.imgTarget.addEventListener("load", () => this.imageLoaded(), { once: true })
+      this.imgTarget.addEventListener("error", () => this.imageError(), { once: true })
       if (this.imgTarget.complete) {
         // Some browsers set complete without firing load again
         this.imageLoaded()
@@ -24,6 +25,22 @@ export default class extends Controller {
       if (this.hasImgTarget) {
         this.imgTarget.classList.remove("opacity-0")
         this.imgTarget.classList.add("opacity-100")
+      }
+    } catch (e) {
+      // no-op
+    }
+  }
+
+  imageError() {
+    // Keep placeholder visible; optionally log for debugging
+    try {
+      if (this.hasImgTarget) {
+        this.imgTarget.classList.add("opacity-0")
+        this.imgTarget.classList.remove("opacity-100")
+      }
+      if (this.hasPlaceholderTarget) {
+        this.placeholderTarget.classList.remove("opacity-0")
+        this.placeholderTarget.classList.remove("pointer-events-none")
       }
     } catch (e) {
       // no-op
