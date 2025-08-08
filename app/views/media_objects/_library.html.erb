@@ -1,0 +1,44 @@
+<h3 class="h3">Library</h3>
+<% if media_objects.any? %>
+  <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+    <% media_objects.each do |media| %>
+      <div class="border border-gray-200 rounded-lg overflow-hidden bg-white shadow-sm group">
+        <%= link_to media_object_path(media), class: "block" do %>
+          <div class="aspect-square bg-gray-100 relative overflow-hidden" data-controller="thumb">
+            <%# Placeholder: file-type icon centered %>
+            <div data-thumb-target="placeholder" class="absolute inset-0 flex items-center justify-center text-gray-400 transition-opacity duration-200">
+              <%= icon file_type_icon_for(media), library: "fontawesome", type: "custom", variant: "solid", class: "h-10 w-10" %>
+            </div>
+            <%# Actual image/preview if available %>
+            <% if (thumb_url = media_grid_thumb_url(media, size_pixels: 300)) %>
+              <img
+                data-thumb-target="img"
+                src="<%= thumb_url %>"
+                alt="<%= media.title.presence || media.filename %>"
+                loading="lazy"
+                decoding="async"
+                fetchpriority="low"
+                class="absolute inset-0 w-full h-full object-cover transition-opacity duration-200 opacity-0"
+              />
+            <% end %>
+          </div>
+          <div class="p-3 text-sm">
+            <div class="font-medium truncate" title="<%= media.title || media.filename %>"><%= media.title.presence || media.filename %></div>
+            <% if media.description.present? %>
+              <div class="text-gray-500 text-xs truncate"><%= media.description %></div>
+            <% end %>
+          </div>
+        <% end %>
+        <div class="px-3 pb-3 -mt-1 flex items-center justify-between text-xs text-gray-500">
+          <span><%= number_to_human_size(media.filesize || 0) %></span>
+          <%= button_to "Delete", media_object_path(media), method: :delete, data: { turbo_confirm: "Delete this file?" }, class: "text-red-600 hover:underline" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <div class="mt-6">
+    <%== pagy_nav(pagy) if defined?(pagy) %>
+  </div>
+<% else %>
+  <div class="mt-4 text-gray-600">No media yet. Upload your first file above.</div>
+<% end %>
