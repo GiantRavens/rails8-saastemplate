@@ -43,3 +43,19 @@ Unlike Tailwind CSS v3, plugins in v4 are not added to a `tailwind.config.js` fi
 - Do **not** edit `app/assets/builds/tailwind.css` directly, as your changes will be overwritten.
 - To add plugins, follow the instructions in the "Adding & Using Plugins" section above.
 - For other customizations (e.g., extending the theme), create a `tailwind.config.js` file in the project root. The `tailwindcss-rails` gem will automatically detect and use it.
+
+## Button Size Utilities
+
+This app defines `.btn-sm` and `.btn-lg` as size modifiers for the base `.btn` component. They live in the source stylesheet under Tailwind's components layer:
+
+- Source: `app/assets/stylesheets/application.css`
+- Implementation: inside `@layer components { ... }`, adjusting padding and font size using CSS variables (`--spacing`, `--text-sm`, `--text-lg`, etc.).
+
+Usage examples:
+
+```erb
+<a class="btn btn-forward btn-sm">Edit</a>
+<button class="btn btn-danger btn-lg">Delete</button>
+```
+
+Note: The base `.btn` and variant classes (e.g., `.btn-forward`, `.btn-danger`) are compiled into `app/assets/builds/tailwind.css`. Size modifiers are defined in source to keep them maintainable and consistent with Tailwind v4's layering model.

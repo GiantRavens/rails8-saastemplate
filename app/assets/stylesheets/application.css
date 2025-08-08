@@ -10,3 +10,28 @@
  */
 
 /* Custom application styles can be added here */
+
+/*
+ * Button size variants
+ * These extend the existing `.btn` component from the build by providing
+ * small and large size modifiers. Use alongside color/variant classes, e.g.:
+ *   <a class="btn btn-forward btn-sm">Edit</a>
+ *   <button class="btn btn-danger btn-lg">Delete</button>
+ */
+@layer components {
+  /* Smaller button: tighter padding and smaller font size */
+  .btn-sm {
+    padding-block: calc(var(--spacing) * 1.5);
+    padding-inline: calc(var(--spacing) * 3);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+
+  /* Larger button: roomier padding and larger font size */
+  .btn-lg {
+    padding-block: calc(var(--spacing) * 3);
+    padding-inline: calc(var(--spacing) * 5);
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+}

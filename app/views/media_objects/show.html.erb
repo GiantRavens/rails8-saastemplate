@@ -1,0 +1,96 @@
+<div class="cont-wide">
+  <div class="flex items-center justify-between">
+    <h2 class="h2">Media Details</h2>
+  </div>
+  <div class="mt-6 bg-white shadow-md rounded-lg p-6 border border-gray-200 relative">
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+      <div class="md:col-span-3" data-controller="lightbox" data-lightbox-prev-url-value="<%= @prev_media ? media_object_path(@prev_media) : '' %>" data-lightbox-next-url-value="<%= @next_media ? media_object_path(@next_media) : '' %>">
+        <button class="w-full" data-action="click->lightbox#open" aria-label="Open full-screen preview">
+          <div class="aspect-square bg-gray-100 shadow-md flex items-center justify-center overflow-hidden rounded-lg cursor-zoom-in">
+            <% if @media_object.image? %>
+              <%= image_tag @media_object.file.variant(resize_to_limit: [1200, 1200]).processed, class: "w-full h-full object-contain" %>
+            <% elsif @media_object.file.attached? && @media_object.file.blob.content_type.to_s.start_with?("video/") %>
+              <%= video_tag url_for(@media_object.file), controls: true, class: "w-full h-full object-contain bg-black" %>
+            <% else %>
+              <div class="text-center p-6">
+                <div class="text-sm text-gray-600"><%= @media_object.filetype || "file" %></div>
+                <div class="text-xs text-gray-500 break-all"><%= @media_object.filename %></div>
+              </div>
+            <% end %>
+          </div>
+        </button>
+        <!-- Details under media preview -->
+        <div class="mt-4">
+          <div class="mt-1 flex items-center gap-2">
+            <div class="text-lg font-semibold truncate" title="<%= @media_object.title.presence || @media_object.filename %>">
+              <%= @media_object.title.presence || @media_object.filename %>
+            </div>
+            <span class="inline-flex items-center rounded-full bg-gray-200 text-gray-700 px-2 py-0.5 text-xs">
+              <%= @media_object.filetype || (@media_object.file.attached? ? @media_object.file.blob.content_type : "file") %>
+            </span>
+          </div>
+          <% if @media_object.description.present? %>
+            <div class="mt-2 text-gray-700 whitespace-pre-wrap"><%= @media_object.description %></div>
+          <% end %>
+        </div>
+        <!-- Modal -->
+        <div data-lightbox-target="modal" class="fixed inset-0 z-50 hidden">
+          <div class="absolute inset-0 bg-black/80" data-action="click->lightbox#close"></div>
+          <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="relative max-w-7xl w-full">
+              <button class="absolute -top-3 -right-3 md:-top-4 md:-right-4 bg-white rounded-full p-2 shadow hover:bg-gray-100" aria-label="Close" data-action="click->lightbox#close">
+                <% icon "xmark", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-4 w-4 bottom-0.25 text-gray-500" %>
+              </button>
+              <div class="bg-black rounded-lg overflow-hidden flex items-center justify-center max-h-[85vh]">
+                <% if @media_object.image? %>
+                  <%= image_tag url_for(@media_object.file), class: "max-h-[85vh] w-auto h-auto" %>
+                <% elsif @media_object.file.attached? && @media_object.file.blob.content_type.to_s.start_with?("video/") %>
+                  <%= video_tag url_for(@media_object.file), controls: true, autoplay: true, class: "max-h-[85vh] w-auto h-auto" %>
+                <% else %>
+                  <div class="bg-white p-6 rounded">No preview available.</div>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="md:col-span-2">
+        <dl class="grid grid-cols-3 gap-x-4 gap-y-3 text-sm">
+          <dt class="text-gray-500">Title</dt>
+          <dd class="col-span-2"><%= @media_object.title.presence || @media_object.filename %></dd>
+          <dt class="text-gray-500">Description</dt>
+          <dd class="col-span-2"><%= @media_object.description.presence || "—" %></dd>
+          <dt class="text-gray-500">Filename</dt>
+          <dd class="col-span-2 break-all"><%= @media_object.filename %></dd>
+          <dt class="text-gray-500">Filesize</dt>
+          <dd class="col-span-2"><%= number_to_human_size(@media_object.filesize || 0) %></dd>
+          <dt class="text-gray-500">Type</dt>
+          <dd class="col-span-2"><%= @media_object.filetype || "unknown" %></dd>
+          <dt class="text-gray-500">Uploaded</dt>
+          <dd class="col-span-2"><%= l(@media_object.created_at, format: :long) %></dd>
+        </dl>
+        <div class="mt-3 flex items-center gap-2 pt-4">
+          <%= link_to "#", class: "btn btn-sm btn-forward inline-flex items-center gap-2", title: "Edit" do %>
+            <%= icon "pencil", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-4 w-4 bottom-0.25 text-white" %>
+            <span>Edit</span>
+          <% end %>
+          <%= button_to media_object_path(@media_object), method: :delete, data: { turbo_confirm: "Delete this file?" }, class: "btn btn-sm btn-danger inline-flex items-center gap-2" do %>
+            <%= icon "xmark", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-4 w-4 bottom-0.25 text-white" %>
+            <span>Delete</span>
+          <% end %>
+        </div>
+      </div>
+    </div>
+    <%# next/previous media browsing chevrons%>
+    <% if @prev_media %>
+      <%= link_to media_object_path(@prev_media), class: "group absolute -left-6 top-1/2 -translate-y-1/2 hover:bg-white rounded-full", aria: { label: "Previous" } do %>
+        <%= icon "chevron-left", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-6 w-6 bottom-0.25 text-gray-500 group-hover:text-gray-300" %>
+      <% end %>
+    <% end %>
+    <% if @next_media %>
+      <%= link_to media_object_path(@next_media), class: "group absolute -right-6 top-1/2 -translate-y-1/2 hover:bg-white rounded-full", aria: { label: "Next" } do %>
+        <%= icon "chevron-right", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-6 w-6 bottom-0.25 text-gray-500 group-hover:text-gray-300" %>
+      <% end %>
+    <% end %>
+  </div>
+</div>
