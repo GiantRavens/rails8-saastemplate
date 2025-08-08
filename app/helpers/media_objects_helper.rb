@@ -102,7 +102,7 @@ module MediaObjectsHelper
       require "rouge"
       lexer = Rouge::Lexer.guess({ filename: filename, source: text }) rescue Rouge::Lexers::PlainText
       lexer = lexer.new if lexer.is_a?(Class)
-      formatter = Rouge::Formatters::HTMLInline.new(Rouge::Themes::ThankfulEyes.new)
+      formatter = Rouge::Formatters::HTMLInline.new(Rouge::Themes::Monokai.new)
       formatter.format(lexer.lex(text))
     rescue LoadError, StandardError
       ERB::Util.html_escape(text)
