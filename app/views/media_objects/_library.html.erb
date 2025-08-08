@@ -1,7 +1,7 @@
 <h3 class="h3">Library</h3>
 <% if media_objects.any? %>
   <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-    <% media_objects.each do |media| %>
+    <% media_objects.each_with_index do |media, i| %>
       <div class="border border-gray-200 rounded-lg overflow-hidden bg-white shadow-sm group">
         <%= link_to media_object_path(media), class: "block" do %>
           <div class="aspect-square bg-gray-100 relative overflow-hidden" data-controller="thumb">
@@ -15,9 +15,10 @@
                 data-thumb-target="img"
                 src="<%= thumb_url %>"
                 alt="<%= media.title.presence || media.filename %>"
-                loading="lazy"
+                width="300" height="300"
+                loading="eager"
                 decoding="async"
-                fetchpriority="low"
+                fetchpriority="high"
                 class="absolute inset-0 w-full h-full object-cover transition-opacity duration-200"
               />
             <% end %>
