@@ -56,6 +56,10 @@ Rails.application.configure do
   # Use Sidekiq for background jobs in development
   config.active_job.queue_adapter = :sidekiq
 
+  # Use proxy route for Active Storage representations to avoid extra redirects
+  # This can reduce perceived latency when loading thumbnails in development.
+  config.active_storage.resolve_model_to_route = :rails_storage_proxy
+
   # Raises error for missing translations.
   # config.i18n.raise_on_missing_translations = true
 
