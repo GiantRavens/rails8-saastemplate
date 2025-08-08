@@ -91,15 +91,15 @@
       <div class="md:col-span-2">
         <dl class="grid grid-cols-3 gap-x-4 gap-y-3 text-sm">
           <dt class="text-gray-500">Title</dt>
-          <dd class="col-span-2"><%= @media_object.title.presence || @media_object.filename %></dd>
+          <dd class="col-span-2 truncate" title="<%= @media_object.title.presence || @media_object.filename %>"><%= @media_object.title.presence || @media_object.filename %></dd>
           <dt class="text-gray-500">Description</dt>
-          <dd class="col-span-2"><%= @media_object.description.presence || "—" %></dd>
+          <dd class="col-span-2 break-words"><%= @media_object.description.presence || "—" %></dd>
           <dt class="text-gray-500">Filename</dt>
-          <dd class="col-span-2 break-all"><%= @media_object.filename %></dd>
+          <dd class="col-span-2 truncate" title="<%= @media_object.filename %>"><%= @media_object.filename %></dd>
           <dt class="text-gray-500">Filesize</dt>
           <dd class="col-span-2"><%= number_to_human_size(@media_object.filesize || 0) %></dd>
           <dt class="text-gray-500">Type</dt>
-          <dd class="col-span-2"><%= @media_object.filetype || "unknown" %></dd>
+          <dd class="col-span-2 truncate" title="<%= @media_object.filetype || "unknown" %>"><%= @media_object.filetype || "unknown" %></dd>
           <dt class="text-gray-500">Uploaded</dt>
           <dd class="col-span-2"><%= l(@media_object.created_at, format: :long) %></dd>
         </dl>
