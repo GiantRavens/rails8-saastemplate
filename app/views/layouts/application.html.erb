@@ -45,6 +45,7 @@
           <div class="hidden md:flex md:justify-center md:space-x-8">
             <% if user_signed_in? %>
               <%= link_to "Welcome", welcome_path, class: "px-3 py-2 rounded-md text-sm font-medium text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)]" %>
+              <%= link_to "Media", media_objects_path, class: "px-3 py-2 rounded-md text-sm font-medium text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)]" %>
             <% end %>
             <%= link_to "About", about_path, class: "hidden lg:inline-flex px-3 py-2 rounded-md text-sm font-medium text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)]" %>
             <%= link_to "Theme", theme_path, class: "hidden lg:inline-flex px-3 py-2 rounded-md text-sm font-medium text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)]" %>
@@ -77,6 +78,7 @@
         <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
           <% if user_signed_in? %>
             <%= link_to "Welcome", welcome_path, class: "block px-3 py-2 rounded-md text-base font-medium text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)]" %>
+            <%= link_to "Media", media_objects_path, class: "block px-3 py-2 rounded-md text-base font-medium text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)]" %>
           <% end %>
           <%= link_to "About", about_path, class: "block px-3 py-2 rounded-md text-base font-medium text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)]" %>
           <%= link_to "Theme", theme_path, class: "block px-3 py-2 rounded-md text-base font-medium text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)]" %>

@@ -1,0 +1,47 @@
+<div class="cont-skinny">
+  <h2 class="h2 text-center">Your Media Library</h2>
+
+  <% if current_user&.is_appadmin? %>
+    <div class="mt-4 flex justify-end">
+      <%= button_to "Rebuild All Thumbnails", rebuild_thumbnails_media_objects_path, method: :post, form: { data: { turbo_confirm: "This will enqueue thumbnail generation jobs for all media. Proceed?" } }, class: "btn btn-forward" %>
+    </div>
+  <% end %>
+
+  <div class="mt-6 bg-white shadow-md rounded-lg p-6 border border-gray-200"
+       data-controller="uploader"
+       data-direct-upload-url="/rails/active_storage/direct_uploads">
+    <h3 class="h3 mb-3">Upload new file(s)</h3>
+    <%= form_with url: media_objects_path, method: :post, multipart: true, class: "space-y-3", data: { uploaderTarget: "form" }, local: true do |f| %>
+      <div class="space-y-2">
+        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:bg-gray-50"
+             data-uploader-target="zone"
+             data-action="click->uploader#pick">
+          <div class="text-gray-600">Drag and drop files here, or click to select one from your local file system.</div>
+          <div class="text-xs text-gray-500">Direct uploads enabled; you can select multiple files.</div>
+        </div>
+        <div class="hidden text-sm text-gray-700" data-uploader-target="summary"></div>
+        <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+          <div class="h-full bg-green-500 transition-all duration-200" style="width:0%" data-uploader-target="overall"></div>
+        </div>
+        <input type="file" multiple direct_upload class="hidden" data-uploader-target="input" data-action="change->uploader#filesChanged">
+        <ul class="text-sm" data-uploader-target="list"></ul>
+        <div data-uploader-target="signedIds"></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <%= text_field_tag :title, nil, placeholder: "Title (optional)", class: "form-input" %>
+        </div>
+        <div class="sm:col-span-2">
+          <%= text_field_tag :description, nil, placeholder: "Description (optional)", class: "form-input" %>
+        </div>
+      </div>
+      <div>
+        <%= submit_tag "Upload", class: "btn btn-success w-full" %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mt-8" id="media-library">
+    <%= render partial: "media_objects/library", locals: { pagy: @pagy, media_objects: @media_objects } %>
+  </div>
+</div>

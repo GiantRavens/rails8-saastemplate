@@ -1,6 +1,6 @@
 <div class="cont-wide">
   <div class="flex items-center justify-between mb-8">
-    <h1 class="h1">All Users</h1>
+    <h1 class="h1">Users</h1>
     <%= link_to "New User", new_admin_user_path, class: "px-4 py-2 rounded-md bg-[var(--accent)] text-sm font-medium text-white hover:opacity-90 whitespace-nowrap" %>
   </div>
 
@@ -22,6 +22,7 @@
             <td class="px-6 py-4"><%= user.is_orgadmin? ? 'Yes' : 'No' %></td>
             <td class="px-6 py-4 text-right whitespace-nowrap">
               <span class="inline-flex items-center gap-2">
+                <%= link_to "View", admin_user_path(user), class: "inline-flex items-center px-3 py-1.5 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700" %>
                 <%= link_to icon("pencil", library: "fontawesome", type: "custom", variant: "solid", class: "w-4 h-4 mr-1") + "Edit", edit_admin_user_path(user), class: "inline-flex items-center px-3 py-1.5 bg-gray-200 text-gray-800 text-sm font-medium rounded-md hover:bg-gray-300" %>
                 <%= link_to icon("xmark", library: "fontawesome", type: "custom", variant: "solid", class: "w-4 h-4 mr-1") + "Delete", admin_user_path(user), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "inline-flex items-center px-3 py-1.5 bg-red-600 text-white text-sm font-medium rounded-md hover:bg-red-700" %>
               </span>

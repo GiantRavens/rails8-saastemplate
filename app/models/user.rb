@@ -5,6 +5,7 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable, :trackable, :confirmable, :lockable
 
   has_one_attached :avatar
+  has_many :media_objects, dependent: :nullify
 
   def full_name
     [firstname, middlename, (nickname.present? ? "\"#{nickname}\"" : nil), lastname].compact.reject(&:blank?).join(" ")
@@ -18,5 +19,15 @@ class User < ApplicationRecord
     else
       'Active'
     end
+  end
+
+  # Extract normalized organization domain from email. Collapses subdomains.
+  def org_domain
+    return nil if email.blank?
+    host = email.split('@').last.to_s.downcase
+    # Collapse common subdomains like sub.example.org -> example.org
+    parts = host.split('.')
+    return host if parts.length <= 2
+    parts.last(2).join('.')
   end
 end

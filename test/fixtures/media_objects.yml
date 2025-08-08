@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: regular_user
+  title: MyString
+  description: MyText
+  filename: MyString
+  filesize: 
+  filetype: MyString
+  width: 1
+  height: 1
+  creation_date: 2025-08-08 10:20:25
+  is_private: false
+
+two:
+  user: admin_user
+  title: MyString
+  description: MyText
+  filename: MyString
+  filesize: 
+  filetype: MyString
+  width: 1
+  height: 1
+  creation_date: 2025-08-08 10:20:25
+  is_private: false

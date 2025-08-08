@@ -82,11 +82,13 @@
       <%= f.submit "Update", class: 'btn btn-success w-full' %>
     </div>
   <% end %>
-  <div class="mt-6 bg-white shadow-md rounded-lg p-8 border border-red-200">
-    <h3 class="h3 text-red-700 pt-0">Cancel My Account</h3>
+  <details class="mt-6 bg-white shadow-md rounded-lg p-4 border border-red-200">
+    <summary class="font-semibold text-red-700 pt-0 cursor-pointer select-none">
+      Cancel My Account
+    </summary>
     <p class="mt-2 text-sm text-gray-600">You can permanently delete your account below. This action cannot be undone.</p>
     <div class="mt-4">
       <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete, class: 'btn btn-danger w-full' %>
     </div>
-  </div>
+  </details>
 </div>

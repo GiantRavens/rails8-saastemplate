@@ -154,8 +154,6 @@
   }
 }
 
-
-
 /* form components */
 .form-fieldset {
   @apply border border-gray-300 rounded-md p-6 pt-4 space-y-4;

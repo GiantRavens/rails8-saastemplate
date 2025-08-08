@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_06_210151) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_08_152025) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -41,6 +41,23 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_06_210151) do
     t.uuid "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
+  create_table "media_objects", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "user_id", null: false
+    t.string "title"
+    t.text "description"
+    t.string "filename"
+    t.bigint "filesize"
+    t.string "filetype"
+    t.integer "width"
+    t.integer "height"
+    t.datetime "creation_date"
+    t.boolean "is_private"
+    t.datetime "deleted_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_media_objects_on_user_id"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -95,5 +112,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_06_210151) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "media_objects", "users"
   add_foreign_key "sessions", "users"
 end

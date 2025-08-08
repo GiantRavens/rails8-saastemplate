@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  require "sidekiq/web"
+
   namespace :admin do
     resources :users
     root to: 'dashboard#show'
@@ -20,8 +22,20 @@ Rails.application.routes.draw do
   get "about", to: "pages#about", as: :about
   get "theme", to: "pages#theme", as: :theme
 
+  # media objects
+  resources :media_objects, only: [:index, :show, :create, :destroy] do
+    get :library, on: :collection
+    post :rebuild_thumbnails, on: :collection
+    post :use_as_avatar, on: :member
+  end
+
   # fall through to root
   root "pages#home"
+
+  # Sidekiq dashboard (app admins only)
+  authenticate :user, ->(u) { u.is_appadmin? } do
+    mount Sidekiq::Web => "/sidekiq"
+  end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

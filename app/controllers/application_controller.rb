@@ -1,5 +1,7 @@
 class ApplicationController < ActionController::Base
+  include Pagy::Backend
   include Pagy::Frontend
+  include Pundit::Authorization
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
 
@@ -20,5 +22,9 @@ class ApplicationController < ActionController::Base
 
   def after_sign_in_path_for(resource)
     welcome_path
+  end
+
+  rescue_from Pundit::NotAuthorizedError do
+    redirect_to(request.referer.presence || root_path, alert: "You are not authorized to perform this action.")
   end
 end
