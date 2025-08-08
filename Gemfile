@@ -1,5 +1,6 @@
 source "https://rubygems.org"
-ruby   "3.4.4"
+
+ruby File.read(".ruby-version").strip if File.exist?(".ruby-version")
 
 # core rails
 gem "rails", "~> 8.0.2"
@@ -43,6 +44,7 @@ gem "simple_form"
 gem "pagy", github: "ddnexus/pagy"
 gem "ransack"
 gem "jbuilder"
+gem "rouge", "~> 4.3"
 
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"

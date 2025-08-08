@@ -6,8 +6,9 @@
     <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
       <% content_type = @media_object.file.attached? ? @media_object.file.blob.content_type.to_s : "" %>
       <% is_video_or_audio = content_type.start_with?("video/") || content_type.start_with?("audio/") %>
+      <% is_text_like = text_like?(@media_object) %>
       <div class="md:col-span-3"
-        <% unless is_video_or_audio %>
+        <% unless is_video_or_audio || is_text_like %>
           data-controller="lightbox"
           data-lightbox-prev-url-value="<%= @prev_media ? media_object_path(@prev_media) : '' %>"
           data-lightbox-next-url-value="<%= @next_media ? media_object_path(@next_media) : '' %>"
@@ -36,6 +37,12 @@
                   <%= audio_tag url_for(@media_object.file), controls: true, preload: "metadata", class: "w-full max-w-xl", data: { video_player_target: "media" } %>
                 </div>
               <% end %>
+            </div>
+          </div>
+        <% elsif is_text_like %>
+          <div class="w-full" aria-label="Text preview" >
+            <div class="aspect-square bg-white shadow-md overflow-hidden rounded-lg relative">
+              <%= render partial: "text_preview" %>
             </div>
           </div>
         <% else %>

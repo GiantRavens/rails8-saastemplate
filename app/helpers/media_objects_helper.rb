@@ -59,4 +59,45 @@ module MediaObjectsHelper
       end
     end
   end
+
+  # Returns true when the blob should be shown as a text/code preview on show page
+  def text_like?(media)
+    return false unless media&.file&.attached?
+    ct = media.file.content_type.to_s
+    return true if ct.start_with?("text/")
+
+    ext = File.extname(media.filename.to_s).downcase
+    %w[
+      .md .markdown .rb .py .js .ts .jsx .tsx .json .yml .yaml .xml .html .htm .css .scss .sass .txt .csv .sql .sh .zsh .toml .ini .cfg .conf .log .erb .haml
+    ].include?(ext)
+  end
+
+  # Reads up to max_bytes of text content from the blob for preview
+  def text_preview_for(media, max_bytes: 100_000)
+    return nil unless text_like?(media)
+    blob = media.file.blob
+    content = nil
+    begin
+      blob.open do |io|
+        content = io.read(max_bytes)
+      end
+    rescue => _e
+      content = nil
+    end
+    content&.force_encoding("UTF-8")
+  end
+
+  # Returns HTML highlighted code using Rouge, falling back to plaintext
+  def rouge_highlight(text, filename: "")
+    return "" if text.blank?
+    begin
+      require "rouge"
+      lexer = Rouge::Lexer.guess({ filename: filename, source: text }) rescue Rouge::Lexers::PlainText
+      lexer = lexer.new if lexer.is_a?(Class)
+      formatter = Rouge::Formatters::HTMLInline.new(Rouge::Themes::ThankfulEyes.new)
+      formatter.format(lexer.lex(text))
+    rescue LoadError, StandardError
+      ERB::Util.html_escape(text)
+    end
+  end
 end
