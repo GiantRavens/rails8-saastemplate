@@ -1,4 +1,5 @@
 <h3 class="h3">Library</h3>
+<%= turbo_stream_from "media_objects" %>
 <% if media_objects.any? %>
   <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4" id="media-grid">
     <% media_objects.each_with_index do |media, i| %>

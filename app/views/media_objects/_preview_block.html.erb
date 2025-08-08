@@ -1,0 +1,54 @@
+<% media = local_assigns[:media_object] || @media_object %>
+<% prev_media = local_assigns[:prev_media] %>
+<% next_media = local_assigns[:next_media] %>
+<% content_type = media.file.attached? ? media.file.blob.content_type.to_s : "" %>
+<% is_video_or_audio = content_type.start_with?("video/") || content_type.start_with?("audio/") %>
+<% is_text_like_local = defined?(text_like?) ? text_like?(media) : false %>
+
+<div
+  <% unless is_video_or_audio || is_text_like_local %>
+    data-controller="lightbox"
+    data-lightbox-prev-url-value="<%= prev_media ? media_object_path(prev_media) : '' %>"
+    data-lightbox-next-url-value="<%= next_media ? media_object_path(next_media) : '' %>"
+  <% end %>
+>
+  <% if is_video_or_audio %>
+    <div class="w-full" aria-label="Media preview (press Space to play/pause)"
+         data-controller="video-player"
+         data-action="keydown@window->video-player#toggleWithSpace">
+      <div class="aspect-square bg-gray-100 shadow-md overflow-hidden rounded-lg relative focus:outline-none" tabindex="0">
+        <% if content_type.start_with?("video/") %>
+          <% poster_url = begin
+               if media.file.blob.previewable?
+                 url_for(media.file.preview(resize_to_limit: [1200, 1200]))
+               end
+             rescue
+               nil
+             end %>
+          <%= video_tag url_for(media.file),
+                        controls: true,
+                        preload: "metadata",
+                        poster: poster_url,
+                        class: "absolute inset-0 w-full h-full object-contain bg-black",
+                        data: { video_player_target: "media" } %>
+        <% else %>
+          <div class="absolute inset-0 w-full h-full flex items-center justify-center bg-black">
+            <%= audio_tag url_for(media.file), controls: true, preload: "metadata", class: "w-full max-w-xl", data: { video_player_target: "media" } %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% elsif is_text_like_local %>
+    <div class="w-full" aria-label="Text preview" >
+      <div class="aspect-square bg-white shadow-md overflow-hidden rounded-lg relative">
+        <%= render partial: "media_objects/text_preview", locals: { media_object: media } %>
+      </div>
+    </div>
+  <% else %>
+    <button class="w-full" data-action="click->lightbox#open" aria-label="Open full-screen preview">
+      <div class="aspect-square bg-gray-100 shadow-md overflow-hidden rounded-lg cursor-zoom-in relative">
+        <%= progressive_media_tag(media, size: 1200, classes: "absolute inset-0 w-full h-full object-contain") %>
+      </div>
+    </button>
+  <% end %>
+</div>

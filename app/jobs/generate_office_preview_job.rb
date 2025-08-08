@@ -78,6 +78,26 @@ class GenerateOfficePreviewJob < ApplicationJob
           content_type: "image/png"
         )
       end
+
+      # Broadcast UI updates so the grid card and show preview refresh live
+      begin
+        card_target = ActionView::RecordIdentifier.dom_id(media)
+        preview_target = ActionView::RecordIdentifier.dom_id(media, :preview)
+        Turbo::StreamsChannel.broadcast_replace_to(
+          "media_objects",
+          target: card_target,
+          partial: "media_objects/card",
+          locals: { media: media }
+        )
+        Turbo::StreamsChannel.broadcast_replace_to(
+          "media_objects",
+          target: preview_target,
+          partial: "media_objects/preview_block",
+          locals: { media_object: media, prev_media: nil, next_media: nil }
+        )
+      rescue => e
+        Rails.logger.warn("GenerateOfficePreviewJob: turbo broadcast failed: #{e.class}: #{e.message}")
+      end
     end
   rescue => e
     Rails.logger.error("GenerateOfficePreviewJob failed for MediaObject ##{media_id}: #{e.class}: #{e.message}")

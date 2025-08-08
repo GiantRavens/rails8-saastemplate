@@ -1,57 +1,13 @@
+<%= turbo_stream_from "media_objects" %>
 <div id="<%= dom_id(@media_object, :show) %>" class="cont-wide" data-controller="media-nav" data-action="keydown@window->media-nav#handle" data-media-nav-prev-url-value="<%= @prev_media ? media_object_path(@prev_media) : '' %>" data-media-nav-next-url-value="<%= @next_media ? media_object_path(@next_media) : '' %>">
   <div class="flex items-center justify-between">
     <h2 class="h2">Media Details</h2>
   </div>
   <div class="mt-6 bg-white shadow-md rounded-lg p-6 border border-gray-200 relative">
     <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
-      <% content_type = @media_object.file.attached? ? @media_object.file.blob.content_type.to_s : "" %>
-      <% is_video_or_audio = content_type.start_with?("video/") || content_type.start_with?("audio/") %>
-      <% is_text_like = text_like?(@media_object) %>
-      <div class="md:col-span-3"
-        <% unless is_video_or_audio || is_text_like %>
-          data-controller="lightbox"
-          data-lightbox-prev-url-value="<%= @prev_media ? media_object_path(@prev_media) : '' %>"
-          data-lightbox-next-url-value="<%= @next_media ? media_object_path(@next_media) : '' %>"
-        <% end %>>
-        <% if is_video_or_audio %>
-          <div class="w-full" aria-label="Media preview (press Space to play/pause)"
-               data-controller="video-player"
-               data-action="keydown@window->video-player#toggleWithSpace">
-            <div class="aspect-square bg-gray-100 shadow-md overflow-hidden rounded-lg relative focus:outline-none" tabindex="0">
-              <% if content_type.start_with?("video/") %>
-                <% poster_url = begin
-                     if @media_object.file.blob.previewable?
-                       url_for(@media_object.file.preview(resize_to_limit: [1200, 1200]))
-                     end
-                   rescue
-                     nil
-                   end %>
-                <%= video_tag url_for(@media_object.file),
-                              controls: true,
-                              preload: "metadata",
-                              poster: poster_url,
-                              class: "absolute inset-0 w-full h-full object-contain bg-black",
-                              data: { video_player_target: "media" } %>
-              <% else %>
-                <div class="absolute inset-0 w-full h-full flex items-center justify-center bg-black">
-                  <%= audio_tag url_for(@media_object.file), controls: true, preload: "metadata", class: "w-full max-w-xl", data: { video_player_target: "media" } %>
-                </div>
-              <% end %>
-            </div>
-          </div>
-        <% elsif is_text_like %>
-          <div class="w-full" aria-label="Text preview" >
-            <div class="aspect-square bg-white shadow-md overflow-hidden rounded-lg relative">
-              <%= render partial: "text_preview" %>
-            </div>
-          </div>
-        <% else %>
-          <button class="w-full" data-action="click->lightbox#open" aria-label="Open full-screen preview">
-            <div class="aspect-square bg-gray-100 shadow-md overflow-hidden rounded-lg cursor-zoom-in relative">
-              <%= progressive_media_tag(@media_object, size: 1200, classes: "absolute inset-0 w-full h-full object-contain") %>
-            </div>
-          </button>
-        <% end %>
+      <div id="<%= dom_id(@media_object, :preview) %>" class="md:col-span-3">
+        <%= render partial: "media_objects/preview_block", locals: { media_object: @media_object, prev_media: @prev_media, next_media: @next_media } %>
+      </div>
         <!-- Details under media preview -->
         <div class="mt-4">
           <div class="mt-1 flex items-center gap-2">
