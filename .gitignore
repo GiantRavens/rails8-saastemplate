@@ -37,3 +37,11 @@
 !/app/assets/builds/.keep
 .DS_Store
 node_modules/
+
+# Redis snapshots / AOF
+dump.rdb
+appendonly.aof
+redis.rdb
+tmp/redis/*
+!tmp/redis/
+!tmp/redis/.keep
