@@ -3,11 +3,11 @@ en:
     "yes": 'Yes'
     "no": 'No'
     required:
-      text: 'required'
-      mark: '*'
-      # You can uncomment the line below if you need to overwrite the whole required html.
+      text: ''
+      mark: ''
+      # Overwrite the whole required html so it's explicit and styled subtly.
       # When using html, text and mark won't be used.
-      # html: '<abbr title="required">*</abbr>'
+      html: '<span class="ml-1 text-xs text-gray-500">(required field)</span>'
     error_notification:
       default_message: "Please review the problems below:"
     # Examples

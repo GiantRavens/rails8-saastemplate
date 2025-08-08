@@ -4,33 +4,33 @@
   <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "form-card" }) do |f| %>
     <fieldset class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
       <div class="sm:col-span-3">
-        <%= f.label :firstname, "First Name", class: 'form-label' %>
+        <%= f.label :firstname, class: 'form-label' %>
         <%= f.text_field :firstname, autofocus: true, autocomplete: "given-name", class: 'form-input' %>
       </div>
 
       <div class="sm:col-span-3">
-        <%= f.label :lastname, "Last Name", class: 'form-label' %>
+        <%= f.label :lastname, class: 'form-label' %>
         <%= f.text_field :lastname, autocomplete: "family-name", class: 'form-input' %>
       </div>
 
       <div class="sm:col-span-3">
-        <%= f.label :nickname, "Nickname", class: 'form-label' %>
+        <%= f.label :nickname, class: 'form-label' %>
         <%= f.text_field :nickname, autocomplete: "nickname", class: 'form-input' %>
       </div>
 
       <div class="sm:col-span-3">
-        <%= f.label :organization, "Organization", class: 'form-label' %>
+        <%= f.label :organization, class: 'form-label' %>
         <%= f.text_field :organization, autocomplete: "organization", class: 'form-input' %>
       </div>
 
       <div class="sm:col-span-6">
-        <%= f.label :bio, "Your Bio", class: 'form-label' %>
+        <%= f.label :bio, class: 'form-label' %>
         <%= f.text_area :bio, rows: 3, class: 'form-input' %>
         <p class="form-input-hint">Write a few sentences about yourself.</p>
       </div>
 
       <div class="sm:col-span-6">
-        <%= f.label :avatar, "Your Avatar Image", class: 'form-label' %>
+        <%= f.label :avatar, class: 'form-label' %>
         <div class="mt-1 flex items-center">
           <%#= image_tag(current_user.avatar.variant(resize_to_limit: [100, 100])) if current_user.avatar.attached? %>
           <%= f.file_field :avatar, class: 'form-input' %>
@@ -38,7 +38,7 @@
       </div>
 
       <div class="sm:col-span-6">
-        <%= f.label :email, "Your Organization Email Address", class: 'form-label' %>
+        <%= f.label :email, class: 'form-label' %>
         <%= f.email_field :email, autocomplete: "email", class: 'form-input' %>
       </div>
 

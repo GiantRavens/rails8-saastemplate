@@ -29,3 +29,24 @@
 
 en:
   hello: "Hello world"
+  activerecord:
+    attributes:
+      user:
+        firstname: "First Name"
+        lastname: "Last Name"
+        middlename: "Middle Name"
+        nickname: "Nickname"
+        organization: "Organization"
+        avatar: "Avatar"
+        bio: "Bio"
+        email: "Email"
+        password: "Password"
+        is_appadmin: "App Admin"
+        is_orgadmin: "Org Admin"
+
+  # Optional: labels for non-AR fields used in forms (if you convert to f.input or f.label)
+  helpers:
+    label:
+      user:
+        confirm_user: "Confirm User"
+        lock_user: "Lock User"
