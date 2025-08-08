@@ -80,7 +80,10 @@ class MediaObjectsController < ApplicationController
     @media_object = policy_scope(MediaObject).find(params[:id])
     authorize @media_object
     @media_object.update!(deleted_at: Time.current)
-    redirect_to media_objects_path, notice: "Deleted"
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to media_objects_path, notice: "Deleted" }
+    end
   end
 
   def use_as_avatar

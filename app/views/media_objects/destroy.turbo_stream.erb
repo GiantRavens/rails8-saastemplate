@@ -1,0 +1,11 @@
+<%= turbo_stream.replace dom_id(@media_object, :show) do %>
+  <div class="cont-wide">
+    <div class="bg-white shadow-md rounded-lg p-6 border border-gray-200">
+      <h2 class="h2 mb-2">Media deleted</h2>
+      <p class="text-gray-600">The item was deleted.</p>
+      <div class="mt-4">
+        <%= link_to "Back to Library", media_objects_path, class: "btn" %>
+      </div>
+    </div>
+  </div>
+<% end %>

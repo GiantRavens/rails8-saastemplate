@@ -1,4 +1,4 @@
-<div class="cont-wide" data-controller="media-nav" data-action="keydown@window->media-nav#handle" data-media-nav-prev-url-value="<%= @prev_media ? media_object_path(@prev_media) : '' %>" data-media-nav-next-url-value="<%= @next_media ? media_object_path(@next_media) : '' %>">
+<div id="<%= dom_id(@media_object, :show) %>" class="cont-wide" data-controller="media-nav" data-action="keydown@window->media-nav#handle" data-media-nav-prev-url-value="<%= @prev_media ? media_object_path(@prev_media) : '' %>" data-media-nav-next-url-value="<%= @next_media ? media_object_path(@next_media) : '' %>">
   <div class="flex items-center justify-between">
     <h2 class="h2">Media Details</h2>
   </div>
@@ -117,7 +117,7 @@
             <%= icon "pencil", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-4 w-4 bottom-0.25 text-white" %>
             <span>Edit</span>
           <% end %>
-          <%= button_to media_object_path(@media_object), method: :delete, data: { turbo_confirm: "Delete this file?" }, class: "btn btn-sm btn-danger inline-flex items-center gap-2" do %>
+          <%= button_to media_object_path(@media_object), method: :delete, form: { data: { turbo: true, turbo_confirm: "Delete this file?" } }, class: "btn btn-sm btn-danger inline-flex items-center gap-2" do %>
             <%= icon "xmark", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-4 w-4 bottom-0.25 text-white" %>
             <span>Delete</span>
           <% end %>
