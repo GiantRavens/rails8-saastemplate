@@ -3,6 +3,7 @@ class MediaObject < ApplicationRecord
 
   # Attachment
   has_one_attached :file
+  has_one_attached :preview_image
 
   # Soft delete
   default_scope { where(deleted_at: nil) }
@@ -17,6 +18,28 @@ class MediaObject < ApplicationRecord
 
   def image?
     file.content_type.to_s.start_with?("image/")
+  end
+
+  def office_document?
+    return false unless file&.attached?
+    ct = file.content_type.to_s
+    return true if ct.in?(%w[
+      application/msword
+      application/vnd.openxmlformats-officedocument.wordprocessingml.document
+      application/vnd.ms-excel
+      application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      application/vnd.ms-powerpoint
+      application/vnd.openxmlformats-officedocument.presentationml.presentation
+      application/vnd.oasis.opendocument.text
+      application/vnd.oasis.opendocument.spreadsheet
+      application/vnd.oasis.opendocument.presentation
+      application/rtf
+      text/rtf
+    ])
+
+    # Fallback by extension
+    ext = File.extname(filename.to_s).downcase
+    %w[ .doc .docx .xls .xlsx .ppt .pptx .odt .ods .odp .rtf ].include?(ext)
   end
 
   private
@@ -64,6 +87,9 @@ class MediaObject < ApplicationRecord
 
   def enqueue_thumbnail_generation
     return unless file.attached?
-    GenerateThumbnailsJob.perform_later(id)
+    # Generate office preview image asynchronously if applicable
+    if office_document? && !preview_image.attached?
+      GenerateOfficePreviewJob.perform_later(id)
+    end
   end
 end

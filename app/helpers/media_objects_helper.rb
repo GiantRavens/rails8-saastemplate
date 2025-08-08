@@ -17,13 +17,18 @@ module MediaObjectsHelper
   def media_grid_thumb_url(media, size_pixels: 300)
     return nil unless media&.file&.attached?
 
-    blob = media.file.blob
-    if blob.image?
-      url_for(media.file.variant(resize_to_fill: [size_pixels, size_pixels]))
-    elsif blob.previewable?
-      url_for(media.file.preview(resize_to_fill: [size_pixels, size_pixels]))
+    # Prefer generated preview image if present
+    if media.respond_to?(:preview_image) && media.preview_image.attached?
+      url_for(media.preview_image.variant(resize_to_fill: [size_pixels, size_pixels]))
     else
-      nil
+      blob = media.file.blob
+      if blob.image?
+        url_for(media.file.variant(resize_to_fill: [size_pixels, size_pixels]))
+      elsif blob.previewable?
+        url_for(media.file.preview(resize_to_fill: [size_pixels, size_pixels]))
+      else
+        nil
+      end
     end
   end
 
@@ -35,13 +40,18 @@ module MediaObjectsHelper
       icon(file_type_icon_for(media), library: "fontawesome", type: "custom", variant: "solid", class: "h-10 w-10")
     end unless media&.file&.attached?
 
-    blob = media.file.blob
-    thumb_url = if blob.image?
-      url_for(media.file.variant(resize_to_limit: [size, size]))
-    elsif blob.previewable?
-      url_for(media.file.preview(resize_to_limit: [size, size]))
+    thumb_url = nil
+    if media.respond_to?(:preview_image) && media.preview_image.attached?
+      thumb_url = url_for(media.preview_image.variant(resize_to_limit: [size, size]))
     else
-      nil
+      blob = media.file.blob
+      thumb_url = if blob.image?
+        url_for(media.file.variant(resize_to_limit: [size, size]))
+      elsif blob.previewable?
+        url_for(media.file.preview(resize_to_limit: [size, size]))
+      else
+        nil
+      end
     end
 
     if thumb_url.present?

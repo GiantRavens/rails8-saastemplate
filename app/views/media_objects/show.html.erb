@@ -87,6 +87,8 @@
                      end %>
                   <%= video_tag url_for(@media_object.file), controls: true, autoplay: true, muted: true, playsinline: true, poster: poster_url,
                                 class: "max-h-[85vh] w-auto h-auto" %>
+                <% elsif @media_object.respond_to?(:preview_image) && @media_object.preview_image.attached? %>
+                  <%= image_tag url_for(@media_object.preview_image), class: "max-h-[85vh] w-auto h-auto" %>
                 <% else %>
                   <div class="bg-white p-6 rounded">No preview available.</div>
                 <% end %>
