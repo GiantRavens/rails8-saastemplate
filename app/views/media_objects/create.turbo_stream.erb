@@ -1,0 +1,6 @@
+<% Array(@created_media).each do |media| %>
+  <%= turbo_stream.append "media-grid", partial: "media_objects/card", locals: { media: media, index: 999 } %>
+<% end %>
+<% if flash[:notice].present? %>
+  <%= turbo_stream.replace "flash", partial: "shared/flash" %>
+<% end %>

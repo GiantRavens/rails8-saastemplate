@@ -49,7 +49,7 @@ class MediaObjectsController < ApplicationController
 
       mo.file.attach(attachable)
       if mo.file.attached? && mo.save
-        created << mo.id
+        created << mo
       else
         errors << (mo.errors.full_messages.presence || ["Upload failed"]).join(", ")
       end
@@ -58,9 +58,12 @@ class MediaObjectsController < ApplicationController
     notice = created.any? ? "Uploaded #{created.size} file(s)" : nil
     alert = errors.any? ? errors.uniq.join(". ") : nil
 
+    @created_media = created
+
     respond_to do |format|
+      format.turbo_stream
       format.html { redirect_to media_objects_path, notice:, alert: }
-      format.json { render json: { created:, errors: errors.uniq }, status: (errors.any? ? :multi_status : :created) }
+      format.json { render json: { created: created.map(&:id), errors: errors.uniq }, status: (errors.any? ? :multi_status : :created) }
     end
   end
 

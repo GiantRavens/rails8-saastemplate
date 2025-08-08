@@ -11,7 +11,7 @@
        data-controller="uploader"
        data-direct-upload-url="/rails/active_storage/direct_uploads">
     <h3 class="h3 mb-3">Upload new file(s)</h3>
-    <%= form_with url: media_objects_path, method: :post, multipart: true, class: "space-y-3", data: { uploaderTarget: "form" }, local: true do |f| %>
+    <%= form_with url: media_objects_path, method: :post, multipart: true, class: "space-y-3", data: { uploaderTarget: "form" } do |f| %>
       <div class="space-y-2">
         <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:bg-gray-50"
              data-uploader-target="zone"
