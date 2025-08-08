@@ -26,4 +26,37 @@ module MediaObjectsHelper
       nil
     end
   end
+
+  # Renders a placeholder + lazy image/preview with fade-in using the thumb Stimulus controller.
+  # Falls back to only the icon if the blob is not image/previewable.
+  # Wrapper expects parent to control sizing (e.g., aspect-square).
+  def progressive_media_tag(media, size: 600, classes: "absolute inset-0 w-full h-full object-cover")
+    return content_tag(:div, class: "absolute inset-0 flex items-center justify-center text-gray-400") do
+      icon(file_type_icon_for(media), library: "fontawesome", type: "custom", variant: "solid", class: "h-10 w-10")
+    end unless media&.file&.attached?
+
+    blob = media.file.blob
+    thumb_url = if blob.image?
+      url_for(media.file.variant(resize_to_limit: [size, size]))
+    elsif blob.previewable?
+      url_for(media.file.preview(resize_to_limit: [size, size]))
+    else
+      nil
+    end
+
+    if thumb_url.present?
+      content_tag(:div, data: { controller: "thumb" }, class: "relative w-full h-full") do
+        safe_join([
+          content_tag(:div, data: { thumb_target: "placeholder" }, class: "absolute inset-0 flex items-center justify-center text-gray-400 transition-opacity duration-200") do
+            icon(file_type_icon_for(media), library: "fontawesome", type: "custom", variant: "solid", class: "h-10 w-10")
+          end,
+          image_tag(thumb_url, alt: (media.title.presence || media.filename), loading: "lazy", decoding: "async", fetchpriority: "low", data: { thumb_target: "img" }, class: "#{classes} transition-opacity duration-200 opacity-0")
+        ])
+      end
+    else
+      content_tag(:div, class: "absolute inset-0 flex items-center justify-center text-gray-400") do
+        icon(file_type_icon_for(media), library: "fontawesome", type: "custom", variant: "solid", class: "h-10 w-10")
+      end
+    end
+  end
 end
