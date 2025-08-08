@@ -1,9 +1,9 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Controls inline video playback on media_objects/show
+// Controls inline media (video or audio) playback on media_objects/show
 // Space toggles play/pause. Ignores when typing in inputs/textareas/contenteditable.
 export default class extends Controller {
-  static targets = ["video"]
+  static targets = ["media"]
 
   toggleWithSpace(event) {
     const t = event.target
@@ -12,12 +12,12 @@ export default class extends Controller {
 
     if (event.code === "Space" || event.key === " ") {
       event.preventDefault()
-      const video = this.videoTarget || this.element.querySelector("video")
-      if (!video) return
-      if (video.paused) {
-        video.play().catch(() => {})
+      const el = this.mediaTarget || this.element.querySelector("video, audio")
+      if (!el) return
+      if (el.paused) {
+        el.play().catch(() => {})
       } else {
-        video.pause()
+        el.pause()
       }
     }
   }
