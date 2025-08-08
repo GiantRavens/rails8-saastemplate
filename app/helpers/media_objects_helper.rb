@@ -79,12 +79,20 @@ module MediaObjectsHelper
     content = nil
     begin
       blob.open do |io|
-        content = io.read(max_bytes)
+        # Read raw bytes and convert to UTF-8 safely
+        raw = io.read(max_bytes)
+        content = if raw
+          begin
+            raw.encode("UTF-8", "binary", invalid: :replace, undef: :replace, replace: "\uFFFD")
+          rescue StandardError
+            raw.force_encoding("UTF-8").scrub
+          end
+        end
       end
     rescue => _e
       content = nil
     end
-    content&.force_encoding("UTF-8")
+    content&.to_s&.force_encoding("UTF-8")&.scrub
   end
 
   # Returns HTML highlighted code using Rouge, falling back to plaintext
