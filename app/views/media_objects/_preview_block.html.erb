@@ -4,6 +4,7 @@
 <% content_type = media.file.attached? ? media.file.blob.content_type.to_s : "" %>
 <% is_video_or_audio = content_type.start_with?("video/") || content_type.start_with?("audio/") %>
 <% is_text_like_local = defined?(text_like?) ? text_like?(media) : false %>
+<% is_pdf = content_type == "application/pdf" || (media.respond_to?(:preview_pdf) && media.preview_pdf.attached?) %>
 
 <div
   <% unless is_video_or_audio || is_text_like_local %>
@@ -38,6 +39,16 @@
         <% end %>
       </div>
     </div>
+  <% elsif is_pdf %>
+    <div class="w-full" aria-label="PDF preview">
+      <div class="bg-gray-100 shadow-md overflow-hidden rounded-lg relative">
+        <% pdf_url = content_type == "application/pdf" ? url_for(media.file) : url_for(media.preview_pdf) %>
+        <iframe src="<%= pdf_url %>#page=1&view=FitH" class="w-full h-[70vh]" title="PDF preview" style="border:0;"></iframe>
+      </div>
+      <div class="mt-2 text-xs text-gray-500">
+        <%= link_to "Open full PDF", pdf_url, target: "_blank", rel: "noopener" %>
+      </div>
+    </div>
   <% elsif is_text_like_local %>
     <div class="w-full" aria-label="Text preview" >
       <div class="aspect-square bg-white shadow-md overflow-hidden rounded-lg relative">
@@ -51,4 +62,35 @@
       </div>
     </button>
   <% end %>
+
+  <!-- Modal for lightbox zoom -->
+  <div data-lightbox-target="modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/80" data-action="click->lightbox#close"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-4">
+      <div class="relative max-w-7xl w-full">
+        <button class="absolute -top-3 -right-3 md:-top-4 md:-right-4 bg-white rounded-full p-2 shadow hover:bg-gray-100" aria-label="Close" data-action="click->lightbox#close">
+          <% icon "xmark", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-4 w-4 bottom-0.25 text-gray-500" %>
+        </button>
+        <div class="bg-black rounded-lg overflow-hidden flex items-center justify-center max-h-[85vh]">
+          <% if media.image? %>
+            <%= image_tag url_for(media.file), class: "max-h-[85vh] w-auto h-auto" %>
+          <% elsif media.file.attached? && media.file.blob.content_type.to_s.start_with?("video/") %>
+            <% poster_url = begin
+                 if media.file.blob.previewable?
+                   url_for(media.file.preview(resize_to_limit: [1600, 1600]))
+                 end
+               rescue
+                 nil
+               end %>
+            <%= video_tag url_for(media.file), controls: true, autoplay: true, muted: true, playsinline: true, poster: poster_url,
+                          class: "max-h-[85vh] w-auto h-auto" %>
+          <% elsif media.respond_to?(:preview_image) && media.preview_image.attached? %>
+            <%= image_tag url_for(media.preview_image), class: "max-h-[85vh] w-auto h-auto" %>
+          <% else %>
+            <div class="bg-white p-6 rounded">No preview available.</div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

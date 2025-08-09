@@ -4,6 +4,7 @@ class MediaObject < ApplicationRecord
   # Attachment
   has_one_attached :file
   has_one_attached :preview_image
+  has_one_attached :preview_pdf
 
   # Soft delete
   default_scope { where(deleted_at: nil) }

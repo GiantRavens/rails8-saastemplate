@@ -50,6 +50,21 @@ class GenerateOfficePreviewJob < ApplicationJob
         end
       end
 
+      # Attach the produced PDF for show-page inline preview
+      begin
+        unless media.preview_pdf.attached?
+          File.open(pdf_path) do |pdf_io|
+            media.preview_pdf.attach(
+              io: pdf_io,
+              filename: File.basename(pdf_path),
+              content_type: "application/pdf"
+            )
+          end
+        end
+      rescue => e
+        Rails.logger.warn("GenerateOfficePreviewJob: attaching preview_pdf failed: #{e.class}: #{e.message}")
+      end
+
       # Rasterize first page to PNG using ImageMagick
       png_path = File.join(dir, "#{basename}.png")
       # The "[0]" selects the first page
