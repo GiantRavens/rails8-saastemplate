@@ -1,4 +1,4 @@
-<div class="border border-gray-200 rounded-lg overflow-hidden bg-white shadow-sm group" id="media_<%= media.id %>">
+<div class="border border-gray-200 rounded-lg overflow-hidden bg-white shadow-sm group" id="<%= dom_id(media) %>">
   <%= link_to media_object_path(media), class: "block" do %>
     <div class="aspect-square bg-gray-100 relative overflow-hidden" data-controller="thumb">
       <%# Placeholder: file-type icon centered %>

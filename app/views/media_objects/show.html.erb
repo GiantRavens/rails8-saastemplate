@@ -4,10 +4,11 @@
     <h2 class="h2">Media Details</h2>
   </div>
   <div class="mt-6 bg-white shadow-md rounded-lg p-6 border border-gray-200 relative">
-    <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
-      <div id="<%= dom_id(@media_object, :preview) %>" class="md:col-span-3">
-        <%= render partial: "media_objects/preview_block", locals: { media_object: @media_object, prev_media: @prev_media, next_media: @next_media } %>
-      </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div class="md:col-span-3">
+        <div id="<%= dom_id(@media_object, :preview) %>">
+          <%= render partial: "media_objects/preview_block", locals: { media_object: @media_object, prev_media: @prev_media, next_media: @next_media } %>
+        </div>
         <!-- Details under media preview -->
         <div class="mt-4">
           <div class="mt-1 flex items-center gap-2">
@@ -22,38 +23,8 @@
             <div class="mt-2 text-gray-700 whitespace-pre-wrap"><%= @media_object.description %></div>
           <% end %>
         </div>
-        <!-- Modal -->
-        <div data-lightbox-target="modal" class="fixed inset-0 z-50 hidden">
-          <div class="absolute inset-0 bg-black/80" data-action="click->lightbox#close"></div>
-          <div class="absolute inset-0 flex items-center justify-center p-4">
-            <div class="relative max-w-7xl w-full">
-              <button class="absolute -top-3 -right-3 md:-top-4 md:-right-4 bg-white rounded-full p-2 shadow hover:bg-gray-100" aria-label="Close" data-action="click->lightbox#close">
-                <% icon "xmark", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-4 w-4 bottom-0.25 text-gray-500" %>
-              </button>
-              <div class="bg-black rounded-lg overflow-hidden flex items-center justify-center max-h-[85vh]">
-                <% if @media_object.image? %>
-                  <%= image_tag url_for(@media_object.file), class: "max-h-[85vh] w-auto h-auto" %>
-                <% elsif @media_object.file.attached? && @media_object.file.blob.content_type.to_s.start_with?("video/") %>
-                  <% poster_url = begin
-                       if @media_object.file.blob.previewable?
-                         url_for(@media_object.file.preview(resize_to_limit: [1600, 1600]))
-                       end
-                     rescue
-                       nil
-                     end %>
-                  <%= video_tag url_for(@media_object.file), controls: true, autoplay: true, muted: true, playsinline: true, poster: poster_url,
-                                class: "max-h-[85vh] w-auto h-auto" %>
-                <% elsif @media_object.respond_to?(:preview_image) && @media_object.preview_image.attached? %>
-                  <%= image_tag url_for(@media_object.preview_image), class: "max-h-[85vh] w-auto h-auto" %>
-                <% else %>
-                  <div class="bg-white p-6 rounded">No preview available.</div>
-                <% end %>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
-      <div class="md:col-span-2">
+      <div class="md:col-span-1">
         <dl class="grid grid-cols-3 gap-x-4 gap-y-3 text-sm">
           <dt class="text-gray-500">Title</dt>
           <dd class="col-span-2 truncate" title="<%= @media_object.title.presence || @media_object.filename %>"><%= @media_object.title.presence || @media_object.filename %></dd>

@@ -325,6 +325,7 @@ GEM
     rodf (1.2.0)
       builder (>= 3.0)
       rubyzip (>= 1.0)
+    rouge (4.6.0)
     rubocop (1.79.2)
       json (~> 2.3)
       language_server-protocol (~> 3.17.0.2)
@@ -488,6 +489,7 @@ DEPENDENCIES
   rails_icons
   rails_live_reload
   ransack
+  rouge (~> 4.3)
   rubocop-rails-omakase
   selenium-webdriver
   sidekiq

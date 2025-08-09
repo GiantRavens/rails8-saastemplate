@@ -1,6 +1,7 @@
 source "https://rubygems.org"
 
-ruby File.read(".ruby-version").strip if File.exist?(".ruby-version")
+# ruby version
+ruby(File.read(".ruby-version").strip.sub(/^ruby-/, "")) if File.exist?(".ruby-version")
 
 # core rails
 gem "rails", "~> 8.0.2"

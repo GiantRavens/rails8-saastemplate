@@ -76,6 +76,17 @@ class MediaObjectsController < ApplicationController
     @next_media = scope.where("created_at < ?", @media_object.created_at).order(created_at: :desc).first
   end
 
+  def card
+    media = policy_scope(MediaObject).includes(file_attachment: :blob).find(params[:id])
+    authorize media, :show?
+    # Return a matching <turbo-frame> wrapper so Turbo can replace the requesting frame.
+    frame_id = ActionView::RecordIdentifier.dom_id(media, :frame)
+    html = view_context.turbo_frame_tag(frame_id) do
+      view_context.render(partial: "media_objects/card", locals: { media: media, index: nil })
+    end
+    render html: html
+  end
+
   def destroy
     @media_object = policy_scope(MediaObject).find(params[:id])
     authorize @media_object

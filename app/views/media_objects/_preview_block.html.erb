@@ -7,7 +7,10 @@
 <% is_pdf = content_type == "application/pdf" || (media.respond_to?(:preview_pdf) && media.preview_pdf.attached?) %>
 
 <div
-  <% unless is_video_or_audio || is_text_like_local %>
+  <% if is_pdf %>
+    data-controller="lightbox"
+    data-action="keydown@window.space->lightbox#open"
+  <% elsif !(is_video_or_audio || is_text_like_local) %>
     data-controller="lightbox"
     data-lightbox-prev-url-value="<%= prev_media ? media_object_path(prev_media) : '' %>"
     data-lightbox-next-url-value="<%= next_media ? media_object_path(next_media) : '' %>"
@@ -44,6 +47,7 @@
       <div class="bg-gray-100 shadow-md overflow-hidden rounded-lg relative">
         <% pdf_url = content_type == "application/pdf" ? url_for(media.file) : url_for(media.preview_pdf) %>
         <iframe src="<%= pdf_url %>#page=1&view=FitH" class="w-full h-[70vh]" title="PDF preview" style="border:0;"></iframe>
+        <button class="absolute inset-0 cursor-zoom-in" aria-label="Open PDF full-screen" data-action="click->lightbox#open"></button>
       </div>
       <div class="mt-2 text-xs text-gray-500">
         <%= link_to "Open full PDF", pdf_url, target: "_blank", rel: "noopener" %>
@@ -72,7 +76,10 @@
           <% icon "xmark", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-4 w-4 bottom-0.25 text-gray-500" %>
         </button>
         <div class="bg-black rounded-lg overflow-hidden flex items-center justify-center max-h-[85vh]">
-          <% if media.image? %>
+          <% pdf_url = (content_type == "application/pdf") ? (url_for(media.file) if media.file.attached?) : (url_for(media.preview_pdf) if media.respond_to?(:preview_pdf) && media.preview_pdf.attached?) %>
+          <% if is_pdf && pdf_url.present? %>
+            <iframe src="<%= pdf_url %>#page=1&view=Fit" class="w-[95vw] h-[85vh] bg-white" title="PDF preview" style="border:0;"></iframe>
+          <% elsif media.image? %>
             <%= image_tag url_for(media.file), class: "max-h-[85vh] w-auto h-auto" %>
           <% elsif media.file.attached? && media.file.blob.content_type.to_s.start_with?("video/") %>
             <% poster_url = begin
