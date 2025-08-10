@@ -54,7 +54,7 @@
           <!-- Right-aligned items -->
           <div class="hidden md:flex items-center space-x-4">
             <% if user_signed_in? %>
-              <%= link_to edit_user_registration_path, class: "px-1 py-1 rounded-full hover:opacity-90", title: (current_user.full_name.presence || current_user.email), aria: { label: "My profile" } do %>
+              <%= link_to edit_user_registration_path, class: "px-1 py-1 rounded-full hover:opacity-90", title: (current_user.full_name.presence || current_user.email), aria: { label: "My profile" }, data: { turbo_permanent: true } do %>
                 <%= user_avatar(current_user, size: 28) %>
               <% end %>
               <% if current_user.is_appadmin? && !impersonating? %>
@@ -89,7 +89,7 @@
           <%= link_to "Theme", theme_path, class: "block px-3 py-2 rounded-md text-base font-medium text-[var(--navbar-link-fg)] hover:text-[var(--navbar-link-hover-fg)]" %>
           <hr class="my-2"/>
           <% if user_signed_in? %>
-            <%= link_to edit_user_registration_path, class: "inline-flex items-center px-2 py-2 rounded-full hover:opacity-90", title: (current_user.full_name.presence || current_user.email), aria: { label: "My profile" } do %>
+            <%= link_to edit_user_registration_path, class: "inline-flex items-center px-2 py-2 rounded-full hover:opacity-90", title: (current_user.full_name.presence || current_user.email), aria: { label: "My profile" }, data: { turbo_permanent: true } do %>
               <%= user_avatar(current_user, size: 32) %>
             <% end %>
             <% if current_user.is_appadmin? && !impersonating? %>

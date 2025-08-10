@@ -43,14 +43,25 @@ module ApplicationHelper
       options = {
         alt: user.respond_to?(:full_name) ? (user.full_name.presence || user.email) : user.email,
         class: (base_classes + ["object-cover bg-white"]).join(" "),
-        style: style
+        style: style,
+        width: size,
+        height: size,
+        fetchpriority: "high"
       }.merge(html_options)
 
       # Cache the rendered tag by blob key and size; invalidates automatically when avatar changes
-      blob_key = user.avatar.blob&.key
-      cache_key = ["user_avatar_tag", user.id, size, blob_key]
+      blob = user.avatar.blob
+      blob_key = blob&.key
+      attachment = user.avatar.attachment
+      # Attachment typically has created_at; blob has created_at. Use these for a stable stamp
+      stamp = [attachment&.id, attachment&.created_at&.to_i, blob&.created_at&.to_i].compact.join("-")
+      cache_key = ["user_avatar_tag", user.id, size, blob_key, stamp]
       Rails.cache.fetch(cache_key, expires_in: 12.hours) do
-        image_tag(variant, options)
+        # Force browser refresh when avatar blob changes by adding a version param
+        src = url_for(variant)
+        ver = [blob&.id, stamp].compact.join("-")
+        versioned_src = blob_key.present? ? (src.include?("?") ? "#{src}&v=#{ver}" : "#{src}?v=#{ver}") : src
+        image_tag(versioned_src, options)
       end
     else
       initial_source = user.respond_to?(:nickname) && user.nickname.present? ? user.nickname : (user.respond_to?(:firstname) && user.firstname.present? ? user.firstname : user.email.to_s)
