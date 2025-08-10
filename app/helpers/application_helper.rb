@@ -38,14 +38,20 @@ module ApplicationHelper
     style = "width: #{size}px; height: #{size}px;"
 
     if user.respond_to?(:avatar) && user.avatar&.attached?
-      # Use a square cropped variant
-      avatar_variant = user.avatar.variant(resize_to_fill: [size, size])
+      # Use a square cropped variant and ensure it's processed once
+      variant = user.avatar.variant(resize_to_fill: [size, size]).processed
       options = {
         alt: user.respond_to?(:full_name) ? (user.full_name.presence || user.email) : user.email,
         class: (base_classes + ["object-cover bg-white"]).join(" "),
         style: style
       }.merge(html_options)
-      image_tag(avatar_variant, options)
+
+      # Cache the rendered tag by blob key and size; invalidates automatically when avatar changes
+      blob_key = user.avatar.blob&.key
+      cache_key = ["user_avatar_tag", user.id, size, blob_key]
+      Rails.cache.fetch(cache_key, expires_in: 12.hours) do
+        image_tag(variant, options)
+      end
     else
       initial_source = user.respond_to?(:nickname) && user.nickname.present? ? user.nickname : (user.respond_to?(:firstname) && user.firstname.present? ? user.firstname : user.email.to_s)
       initial = initial_source.to_s[0].to_s.upcase.presence || "?"
