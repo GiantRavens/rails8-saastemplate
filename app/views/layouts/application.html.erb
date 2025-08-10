@@ -26,6 +26,15 @@
     <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+    <%# Preload navbar avatar image to avoid flicker on reloads %>
+    <% if user_signed_in? %>
+      <% if (src28 = navbar_avatar_url(current_user, 28)) %>
+        <%= preload_link_tag src28, as: :image %>
+      <% end %>
+      <% if (src32 = navbar_avatar_url(current_user, 32)) %>
+        <%= preload_link_tag src32, as: :image %>
+      <% end %>
+    <% end %>
   </head>
 
   <body class="flex flex-col min-h-screen bg-[var(--bg)] text-[var(--fg)]">

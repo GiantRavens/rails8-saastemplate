@@ -3,6 +3,51 @@ module ApplicationHelper
     "Rails 8 SaaS Template"
   end
 
+  # Avatar preview tag for profile pages, reusing user_avatar pipeline
+  def avatar_preview(user, size: 64, html_options: {})
+    user_avatar(user, size: size, html_options: html_options)
+  end
+
+  # Cached, versioned thumbnail for a MediaObject's file, suitable for avatar selection
+  def media_object_avatar_thumbnail(media, size: 48, html_options: {})
+    return "".html_safe unless media&.respond_to?(:file) && media.file&.attached?
+    variant = media.file.variant(resize_to_fill: [size, size]).processed
+    blob = media.file.blob
+    blob_key = blob&.key
+    attachment = media.file.attachment
+    stamp = [attachment&.id, attachment&.created_at&.to_i, blob&.created_at&.to_i].compact.join("-")
+
+    base_classes = ["w-#{(size/4).round*1}", "h-#{(size/4).round*1}", "rounded-full", "object-cover"] # keep defaults; can be overridden via html_options
+    options = {
+      alt: media.respond_to?(:title) ? (media.title.presence || "Media") : "Media",
+      class: base_classes.join(" "),
+      width: size,
+      height: size
+    }.merge(html_options)
+
+    cache_key = ["media_thumb", media.id, size, blob_key, stamp]
+    Rails.cache.fetch(cache_key, expires_in: 12.hours) do
+      src = url_for(variant)
+      ver = [blob&.id, stamp].compact.join("-")
+      versioned_src = blob_key.present? ? (src.include?("?") ? "#{src}&v=#{ver}" : "#{src}?v=#{ver}") : src
+      image_tag(versioned_src, options)
+    end
+  end
+
+  # Returns the versioned avatar URL used in the navbar to allow preloading
+  def navbar_avatar_url(user, size = 32)
+    return nil unless user && user.respond_to?(:avatar) && user.avatar&.attached?
+    variant = user.avatar.variant(resize_to_fill: [size, size])
+    blob = user.avatar.blob
+    blob_key = blob&.key
+    attachment = user.avatar.attachment
+    stamp = [attachment&.id, attachment&.created_at&.to_i, blob&.created_at&.to_i].compact.join("-")
+    src = url_for(variant)
+    return src unless blob_key.present?
+    ver = [blob&.id, stamp].compact.join("-")
+    src.include?("?") ? "#{src}&v=#{ver}" : "#{src}?v=#{ver}"
+  end
+
   def default_meta_tags
     {
       title: content_for?(:title) ? "#{app_name} | #{content_for(:title)}" : META_TITLE,
