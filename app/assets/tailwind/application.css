@@ -233,6 +233,9 @@
   .cont-wide {
     @apply container mx-auto px-5;
   }
+  .cont-medium {
+    @apply max-w-6xl mx-auto px-5 md:px-6 lg:px-8;
+  }
   .cont-skinny {
     @apply max-w-4xl mx-auto px-5;
   }
