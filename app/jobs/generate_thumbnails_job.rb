@@ -14,11 +14,11 @@ class GenerateThumbnailsJob < ApplicationJob
     if blob.image?
       begin
         # Square micro avatar
-        media.file.variant(resize_to_fill: [48, 48]).processed
+        media.file.variant(resize_to_fill: [ 48, 48 ]).processed
         # Grid/card thumbnail
-        media.file.variant(resize_to_fill: [300, 300]).processed
+        media.file.variant(resize_to_fill: [ 300, 300 ]).processed
         # Larger preview size (optional)
-        media.file.variant(resize_to_limit: [800, 800]).processed
+        media.file.variant(resize_to_limit: [ 800, 800 ]).processed
       rescue => e
         Rails.logger.warn("Thumbnail generation (image) failed for MediaObject ##{media.id}: #{e.class}: #{e.message}")
       end
@@ -27,7 +27,7 @@ class GenerateThumbnailsJob < ApplicationJob
     # Previewable docs/videos (if previewers are available)
     if blob.previewable?
       begin
-        media.file.preview(resize_to_limit: [300, 300]).processed
+        media.file.preview(resize_to_limit: [ 300, 300 ]).processed
       rescue => e
         Rails.logger.info("Preview generation skipped/failed for MediaObject ##{media.id}: #{e.class}: #{e.message}")
       end

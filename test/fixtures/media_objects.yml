@@ -23,3 +23,77 @@ two:
   height: 1
   creation_date: 2025-08-08 10:20:25
   is_private: false
+
+# Additional media for visibility tests (no file attachments needed)
+
+joe_one:
+  user: ordinaryjoe
+  title: "Joe Image 1"
+  description: "First image by Ordinary Joe"
+  filename: "joe1.jpg"
+  filesize: 1024
+  filetype: "image/jpeg"
+  width: 100
+  height: 100
+  creation_date: 2025-08-08 10:20:25
+  is_private: false
+
+joe_two:
+  user: ordinaryjoe
+  title: "Joe Image 2"
+  description: "Second image by Ordinary Joe"
+  filename: "joe2.jpg"
+  filesize: 2048
+  filetype: "image/jpeg"
+  width: 200
+  height: 200
+  creation_date: 2025-08-08 10:25:25
+  is_private: true
+
+sue_one:
+  user: managersue
+  title: "Sue Image 1"
+  description: "First image by Manager Sue"
+  filename: "sue1.jpg"
+  filesize: 1024
+  filetype: "image/jpeg"
+  width: 100
+  height: 100
+  creation_date: 2025-08-08 10:30:25
+  is_private: false
+
+sue_two:
+  user: managersue
+  title: "Sue Image 2"
+  description: "Second image by Manager Sue"
+  filename: "sue2.jpg"
+  filesize: 2048
+  filetype: "image/jpeg"
+  width: 200
+  height: 200
+  creation_date: 2025-08-08 10:35:25
+  is_private: false
+
+adminapp_one:
+  user: admin_app
+  title: "Admin Image 1"
+  description: "First image by App Admin"
+  filename: "admin1.jpg"
+  filesize: 1024
+  filetype: "image/jpeg"
+  width: 100
+  height: 100
+  creation_date: 2025-08-08 10:40:25
+  is_private: false
+
+adminapp_two:
+  user: admin_app
+  title: "Admin Image 2"
+  description: "Second image by App Admin"
+  filename: "admin2.jpg"
+  filesize: 2048
+  filetype: "image/jpeg"
+  width: 200
+  height: 200
+  creation_date: 2025-08-08 10:45:25
+  is_private: false

@@ -7,4 +7,4 @@
 Pagy::DEFAULT[:items] = 20
 
 # Load the pagy extras
-require 'pagy/extras/bootstrap'
+require "pagy/extras/bootstrap"

@@ -19,7 +19,7 @@
         <%# microthumbnail quick-pick strip %>
         <% if defined?(@media_images) && @media_images.any? %>
           <div class="mt-3">
-            <p class="text-xs text-gray-600 mb-2">Or choose form your images below</p>
+            <p class="text-xs text-gray-600 mb-2">Or choose from your images below</p>
             <div class="flex items-center gap-2 overflow-x-auto py-1">
               <% @media_images.each do |media| %>
                 <%= link_to use_as_avatar_media_object_path(media), data: { turbo_method: :post }, class: "shrink-0 inline-block rounded-full border border-gray-200 hover:border-blue-400 hover:ring-2 hover:ring-blue-100 transition" , title: "Use as avatar" do %>

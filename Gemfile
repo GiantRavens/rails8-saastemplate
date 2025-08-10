@@ -51,9 +51,11 @@ group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
   gem "brakeman", require: false
   gem "rubocop-rails-omakase", require: false
+  gem 'bullet'
 end
 
 group :development do
+  gem 'rack-mini-profiler'
   gem "web-console"
   gem "htmlbeautifier"
   gem "rails_live_reload"

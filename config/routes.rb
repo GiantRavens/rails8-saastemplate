@@ -2,8 +2,11 @@ Rails.application.routes.draw do
   require "sidekiq/web"
 
   namespace :admin do
-    resources :users
-    root to: 'dashboard#show'
+    resources :users do
+      post :impersonate, on: :member
+    end
+    delete "/stop_impersonating", to: "impersonations#destroy", as: :stop_impersonating
+    root to: "dashboard#show"
   end
   devise_for :users, controllers: {
     confirmations: "users/confirmations",
@@ -23,7 +26,7 @@ Rails.application.routes.draw do
   get "theme", to: "pages#theme", as: :theme
 
   # media objects
-  resources :media_objects, only: [:index, :show, :create, :destroy] do
+  resources :media_objects, only: [ :index, :show, :create, :destroy ] do
     get :library, on: :collection
     post :rebuild_thumbnails, on: :collection
     post :use_as_avatar, on: :member

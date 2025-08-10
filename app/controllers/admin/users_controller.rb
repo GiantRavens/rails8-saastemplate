@@ -1,3 +1,4 @@
+
 class Admin::UsersController < Admin::BaseController
   before_action :set_user, only: %i[ show edit update destroy ]
 
@@ -5,7 +6,7 @@ class Admin::UsersController < Admin::BaseController
     @search = User.all.ransack(params[:q])
 
     respond_to do |format|
-      format.html { @pagy, @users = pagy(@search.result) }
+      format.html { @pagy, @users = pagy(@search.result.with_attached_avatar) }
       format.csv  { render csv: @search.result }
     end
   end
@@ -27,10 +28,10 @@ class Admin::UsersController < Admin::BaseController
 
     if @user.save
       # Manually confirm or lock the user after creation if specified
-      @user.confirm if user_params[:confirm_user] == '1'
-      @user.lock_access! if user_params[:lock_user] == '1'
+      @user.confirm if user_params[:confirm_user] == "1"
+      @user.lock_access! if user_params[:lock_user] == "1"
 
-      redirect_to [:admin, @user], notice: "User was successfully created."
+      redirect_to [ :admin, @user ], notice: "User was successfully created."
     else
       render :new, status: :unprocessable_entity
     end
@@ -38,13 +39,13 @@ class Admin::UsersController < Admin::BaseController
 
   def update
     # Handle avatar removal first
-    if params[:user][:remove_avatar] == '1'
+    if params[:user][:remove_avatar] == "1"
       @user.avatar.purge
     end
 
     # Devise-specific logic for confirming and locking users
-    confirm_user = params[:user].delete(:confirm_user) == '1'
-    lock_user = params[:user].delete(:lock_user) == '1'
+    confirm_user = params[:user].delete(:confirm_user) == "1"
+    lock_user = params[:user].delete(:lock_user) == "1"
 
     # Optional password update
     if params[:user][:password].blank?
@@ -61,7 +62,7 @@ class Admin::UsersController < Admin::BaseController
         @user.unlock_access! if @user.access_locked?
       end
 
-      redirect_to [:admin, @user], notice: 'User was successfully updated.'
+      redirect_to [ :admin, @user ], notice: "User was successfully updated."
     else
       render :edit, status: :unprocessable_entity
     end
@@ -70,6 +71,29 @@ class Admin::UsersController < Admin::BaseController
   def destroy
     @user.destroy!
     redirect_to admin_users_url, notice: "User was successfully destroyed.", status: :see_other
+  end
+
+  # POST /admin/users/:id/impersonate
+  def impersonate
+    user = User.find(params[:id])
+
+    unless current_user.is_appadmin?
+      redirect_to admin_users_path, alert: "Not authorized" and return
+    end
+
+    if user.id == current_user.id
+      redirect_to admin_user_path(user), alert: "Cannot impersonate yourself" and return
+    end
+
+    if user.is_appadmin?
+      redirect_to admin_user_path(user), alert: "Cannot impersonate another app admin" and return
+    end
+
+    session[:impersonator_id] ||= current_user.id
+    # Remember where to return after stopping impersonation
+    session[:impersonate_return_to] = request.referer.presence || admin_user_path(user)
+    bypass_sign_in(user)
+    redirect_to root_path, notice: "Now impersonating #{user.full_name}"
   end
 
   private

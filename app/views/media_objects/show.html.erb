@@ -36,6 +36,10 @@
           <dd class="col-span-2"><%= number_to_human_size(@media_object.filesize || 0) %></dd>
           <dt class="text-gray-500">Type</dt>
           <dd class="col-span-2 truncate" title="<%= @media_object.filetype || "unknown" %>"><%= @media_object.filetype || "unknown" %></dd>
+          <dt class="text-gray-500">Created by</dt>
+          <dd class="col-span-2 truncate" title="<%= (@media_object.user&.full_name.presence || @media_object.user&.email || "Unknown") %>">
+            <%= (@media_object.user&.full_name.presence || @media_object.user&.email || "Unknown") %>
+          </dd>
           <dt class="text-gray-500">Uploaded</dt>
           <dd class="col-span-2"><%= l(@media_object.created_at, format: :long) %></dd>
         </dl>
@@ -56,11 +60,19 @@
       <%= link_to media_object_path(@prev_media), class: "group absolute -left-6 top-1/2 -translate-y-1/2 hover:bg-white rounded-full", aria: { label: "Previous" } do %>
         <%= icon "chevron-left", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-6 w-6 bottom-0.25 text-gray-500 group-hover:text-gray-300" %>
       <% end %>
+    <% else %>
+      <div class="group absolute -left-6 top-1/2 -translate-y-1/2 rounded-full" aria-hidden="true">
+        <span class="inline-flex items-center justify-center text-xl font-extrabold h-6 w-6 rounded-full text-gray-600">|</span>
+      </div>
     <% end %>
     <% if @next_media %>
       <%= link_to media_object_path(@next_media), class: "group absolute -right-6 top-1/2 -translate-y-1/2 hover:bg-white rounded-full", aria: { label: "Next" } do %>
         <%= icon "chevron-right", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-6 w-6 bottom-0.25 text-gray-500 group-hover:text-gray-300" %>
       <% end %>
+    <% else %>
+      <div class="group absolute -right-6 top-1/2 -translate-y-1/2 rounded-full" aria-hidden="true">
+        <span class="inline-flex items-center justify-center text-xl font-extrabold h-6 w-6 rounded-full text-gray-600">|</span>
+      </div>
     <% end %>
   </div>
 </div>

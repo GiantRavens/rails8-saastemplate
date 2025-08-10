@@ -19,13 +19,13 @@ module MediaObjectsHelper
 
     # Prefer generated preview image if present
     if media.respond_to?(:preview_image) && media.preview_image.attached?
-      url_for(media.preview_image.variant(resize_to_fill: [size_pixels, size_pixels]))
+      url_for(media.preview_image.variant(resize_to_fill: [ size_pixels, size_pixels ]))
     else
       blob = media.file.blob
       if blob.image?
-        url_for(media.file.variant(resize_to_fill: [size_pixels, size_pixels]))
+        url_for(media.file.variant(resize_to_fill: [ size_pixels, size_pixels ]))
       elsif blob.previewable?
-        url_for(media.file.preview(resize_to_fill: [size_pixels, size_pixels]))
+        url_for(media.file.preview(resize_to_fill: [ size_pixels, size_pixels ]))
       else
         nil
       end
@@ -42,13 +42,13 @@ module MediaObjectsHelper
 
     thumb_url = nil
     if media.respond_to?(:preview_image) && media.preview_image.attached?
-      thumb_url = url_for(media.preview_image.variant(resize_to_limit: [size, size]))
+      thumb_url = url_for(media.preview_image.variant(resize_to_limit: [ size, size ]))
     else
       blob = media.file.blob
       thumb_url = if blob.image?
-        url_for(media.file.variant(resize_to_limit: [size, size]))
+        url_for(media.file.variant(resize_to_limit: [ size, size ]))
       elsif blob.previewable?
-        url_for(media.file.preview(resize_to_limit: [size, size]))
+        url_for(media.file.preview(resize_to_limit: [ size, size ]))
       else
         nil
       end

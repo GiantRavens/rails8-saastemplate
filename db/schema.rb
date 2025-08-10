@@ -10,9 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_08_152025) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_10_170000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+  enable_extension "pg_trgm"
   enable_extension "pgcrypto"
 
   create_table "active_storage_attachments", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -57,6 +58,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_08_152025) do
     t.datetime "deleted_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_media_objects_on_created_at"
+    t.index ["deleted_at"], name: "index_media_objects_on_deleted_at"
+    t.index ["is_private"], name: "index_media_objects_on_is_private"
     t.index ["user_id"], name: "index_media_objects_on_user_id"
   end
 
@@ -106,6 +110,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_08_152025) do
     t.datetime "updated_at", null: false
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["email"], name: "index_users_on_email_trgm", opclass: :gin_trgm_ops, using: :gin
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["unlock_token"], name: "index_users_on_unlock_token", unique: true
   end

@@ -4,13 +4,17 @@ class MediaObjectPolicy < ApplicationPolicy
 
     def resolve
       return scope.all if user&.is_appadmin?
+      # Regular users: only their own
       return scope.where(user_id: user.id) unless user&.is_orgadmin?
 
-      # Org admin: own + same org domain (unless disallowed)
+      # Org admin: own + same org domain and not private (unless owner)
       org_domain = user.org_domain
       return scope.where(user_id: user.id) if org_domain.blank? || DISALLOWED.include?(org_domain)
 
-      scope.joins(:user).where("users.email LIKE ? OR users.id = ?", "%@#{org_domain}", user.id)
+      # Same-domain non-private OR own
+      scope.joins(:user)
+           .where("users.id = :uid OR (users.email LIKE :domain AND (media_objects.is_private = FALSE OR media_objects.is_private IS NULL))",
+                  uid: user.id, domain: "%@#{org_domain}")
     end
   end
 
@@ -34,7 +38,9 @@ class MediaObjectPolicy < ApplicationPolicy
 
   def show?
     return true if user&.is_appadmin?
-    record.user_id == user.id || (user&.is_orgadmin? && same_org?(record.user))
+    return true if record.user_id == user.id
+    return false if record.is_private?
+    user&.is_orgadmin? && same_org?(record.user)
   end
 
   def rebuild_thumbnails?

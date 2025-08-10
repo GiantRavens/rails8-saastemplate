@@ -15,10 +15,11 @@ class ApplicationRoutingTest < ActionDispatch::IntegrationTest
     assert_routing({ path: "/signout", method: :delete }, { controller: "devise/sessions", action: "destroy" })
 
     # Registrations
-    assert_routing({ path: "/signup", method: :get }, { controller: "devise/registrations", action: "new" })
-    assert_routing({ path: "/signup", method: :post }, { controller: "devise/registrations", action: "create" })
-    assert_routing({ path: "/profile", method: :get }, { controller: "devise/registrations", action: "edit" })
-    assert_routing({ path: "/profile", method: :patch }, { controller: "devise/registrations", action: "update" })
+    assert_routing({ path: "/signup", method: :get }, { controller: "users/registrations", action: "new" })
+    # create/update map to root path when path is ""
+    assert_routing({ path: "/", method: :post }, { controller: "users/registrations", action: "create" })
+    assert_routing({ path: "/profile", method: :get }, { controller: "users/registrations", action: "edit" })
+    assert_routing({ path: "/", method: :patch }, { controller: "users/registrations", action: "update" })
 
     # Passwords
     assert_routing({ path: "/password/new", method: :get }, { controller: "users/passwords", action: "new" })
@@ -32,8 +33,8 @@ class ApplicationRoutingTest < ActionDispatch::IntegrationTest
     assert_routing({ path: "/confirmation", method: :post }, { controller: "users/confirmations", action: "create" })
 
     # Unlocks
-    assert_routing({ path: "/unlock/new", method: :get }, { controller: "devise/unlocks", action: "new" })
-    assert_routing({ path: "/unlock", method: :get }, { controller: "devise/unlocks", action: "show" })
-    assert_routing({ path: "/unlock", method: :post }, { controller: "devise/unlocks", action: "create" })
+    assert_routing({ path: "/unlock/new", method: :get }, { controller: "users/unlocks", action: "new" })
+    assert_routing({ path: "/unlock", method: :get }, { controller: "users/unlocks", action: "show" })
+    assert_routing({ path: "/unlock", method: :post }, { controller: "users/unlocks", action: "create" })
   end
 end

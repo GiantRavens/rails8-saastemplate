@@ -1,6 +1,7 @@
 require "test_helper"
 
 class MetadataTest < ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
   test "home page has correct title and description" do
     get root_url
     assert_select "title", "Rails 8 SaaS Template | Home"
@@ -20,6 +21,7 @@ class MetadataTest < ActionDispatch::IntegrationTest
   end
 
   test "welcome page has correct title and description" do
+    sign_in users(:regular_user)
     get welcome_url
     assert_select "title", "Rails 8 SaaS Template | Welcome"
     assert_select "meta[name=description]", content: "Welcome to the application."

@@ -31,3 +31,41 @@ admin_user:
   bio: 'I am user two.'
   organization: 'Test Corp'
   confirmed_at: <%= Time.now %>
+
+# Additional users for media visibility tests
+
+ordinaryjoe:
+  email: 'ordinaryjoe@test.org'
+  is_appadmin: false
+  is_orgadmin: false
+  encrypted_password: <%= encrypted_password %>
+  firstname: 'Ordinary'
+  lastname: 'Joe'
+  nickname: 'joe'
+  bio: 'Regular user - test.org'
+  organization: 'Test Org'
+  confirmed_at: <%= Time.now %>
+
+managersue:
+  email: 'managersue@test.org'
+  is_appadmin: false
+  is_orgadmin: true
+  encrypted_password: <%= encrypted_password %>
+  firstname: 'Manager'
+  lastname: 'Sue'
+  nickname: 'sue'
+  bio: 'Org admin - test.org'
+  organization: 'Test Org'
+  confirmed_at: <%= Time.now %>
+
+admin_app:
+  email: 'admin@app.org'
+  is_appadmin: true
+  is_orgadmin: false
+  encrypted_password: <%= encrypted_password %>
+  firstname: 'App'
+  lastname: 'Admin'
+  nickname: 'appadmin'
+  bio: 'Application admin'
+  organization: 'App Org'
+  confirmed_at: <%= Time.now %>

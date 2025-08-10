@@ -23,6 +23,6 @@ class AdminAccessTest < ActionDispatch::IntegrationTest
     sign_in @admin_user
     get admin_root_url
     assert_response :success
-    assert_select "h1", "Dashboard"
+    assert_select "h1", "Admin Dashboard"
   end
 end

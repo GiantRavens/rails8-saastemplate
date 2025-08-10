@@ -89,3 +89,30 @@ Building on the previous session's work, today's focus was on a comprehensive ov
 - **Notes**:
   - Maintained consistency with theme button styles found in `app/views/pages/theme.html.erb`.
   - Future: consider ARIA labels for buttons, Turbo Stream flashes for destructive actions, and extracting reusable partials for icon buttons.
+
+### 2025-08-10: Performance Profiling, Bullet Integration, and N+1 Fixes
+
+- **Profiling Tooling**
+  - Added `rack-mini-profiler` in development with an initializer at `config/initializers/rack_mini_profiler.rb` using the current `Rack::MiniProfiler.config` API.
+  - Added lightweight slow SQL and slow render loggers in `config/initializers/slow_loggers.rb` (thresholds configurable via `SLOW_SQL_MS` and `SLOW_RENDER_MS`).
+
+- **Bullet for N+1 and Eager Loading**
+  - Added `bullet` gem in development and test. Configured via `config/initializers/bullet.rb` with alerts, logging, and footer in dev.
+  - Enabled Bullet in tests (`test/test_helper.rb`) with request lifecycle hooks and `Bullet.raise = true` to fail tests on N+1/unused eager loading.
+  - Safelisted known ActiveStorage false positives: `ActiveStorage::Attachment => :blob`, `ActiveStorage::Blob => :variant_records`, `ActiveStorage::Blob => :preview_image_attachment`, and `ActiveStorage::VariantRecord => :image_attachment`.
+
+- **Query and Eager Loading Fixes**
+  - `Users::RegistrationsController#load_media_images`: switched to `.includes(file_attachment: :blob).references(:active_storage_blobs)` to filter by image content type without Bullet noise.
+  - `Admin::UsersController#index`: added `.with_attached_avatar` to fix N+1 on avatar display.
+  - `MediaObjectsController#index`/`library`: added `.with_attached_preview_image` alongside `includes(file_attachment: :blob)` to support grid thumbnails/previews without N+1.
+
+- **Database Improvements**
+  - Migration to enable `pg_trgm` and add indexes on `media_objects` fields and `users.email` (trigram GIN) to speed up filtering/searching.
+
+- **Tests**
+  - Fixed impersonation integration test to match navbar avatar UI instead of old "Account" label.
+  - Bullet wired into test suite with guards to avoid teardown errors when notifications are not active.
+
+- **Notes**
+  - All instrumentation is dev/test only; production remains fast with class/template caching and no Bullet/Mini Profiler overhead.
+  - Continue to monitor Bullet logs during development and add targeted indexes for any slow queries found via Mini Profiler.

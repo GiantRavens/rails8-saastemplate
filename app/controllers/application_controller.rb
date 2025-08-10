@@ -7,6 +7,8 @@ class ApplicationController < ActionController::Base
 
   before_action :configure_permitted_parameters, if: :devise_controller?
 
+  helper_method :impersonating?, :impersonator
+
   protected
 
   def configure_permitted_parameters
@@ -22,6 +24,15 @@ class ApplicationController < ActionController::Base
 
   def after_sign_in_path_for(resource)
     welcome_path
+  end
+
+  def impersonating?
+    session[:impersonator_id].present?
+  end
+
+  def impersonator
+    return nil unless impersonating?
+    @impersonator ||= User.find_by(id: session[:impersonator_id])
   end
 
   rescue_from Pundit::NotAuthorizedError do

@@ -1,9 +1,10 @@
 require "test_helper"
 
 class Admin::UsersControllerTest < ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
   setup do
-    @admin_user = sign_in_admin_as admin_users(:lazaro_nixon)
-    @user = users(:one)
+    sign_in users(:admin_user)
+    @user = users(:regular_user)
   end
 
   test "should get index" do
@@ -17,11 +18,13 @@ class Admin::UsersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should create user" do
+    email = "new_admin_test@example.com"
     assert_difference("User.count") do
-      post admin_users_url, params: { user: {  } }
+      post admin_users_url, params: { user: { firstname: "New", lastname: "User", email: email, password: "password", password_confirmation: "password" } }
     end
 
-    assert_redirected_to admin_user_url(User.last)
+    created = User.find_by(email: email)
+    assert_redirected_to admin_user_url(created)
   end
 
   test "should show user" do
@@ -35,7 +38,7 @@ class Admin::UsersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update user" do
-    patch admin_user_url(@user), params: { user: {  } }
+    patch admin_user_url(@user), params: { user: { firstname: "Updated" } }
     assert_redirected_to admin_user_url(@user)
   end
 

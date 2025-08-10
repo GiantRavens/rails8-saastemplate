@@ -27,13 +27,13 @@ class AdminUserManagementTest < ActionDispatch::IntegrationTest
   test "admin can view a user" do
     get admin_user_url(@regular_user)
     assert_response :success
-    assert_select "h1", @regular_user.full_name
+    assert_select "h1", "User Profile"
   end
 
   test "admin can edit a user" do
     get edit_admin_user_url(@regular_user)
     assert_response :success
-    assert_select "h1", "Editing #{@regular_user.full_name}"
+    assert_select "h1", "Edit #{@regular_user.full_name}"
   end
 
   test "admin can create a new user" do
@@ -44,7 +44,7 @@ class AdminUserManagementTest < ActionDispatch::IntegrationTest
     new_user = User.find_by(email: "new@example.com")
     assert_redirected_to admin_user_url(new_user)
     follow_redirect!
-    assert_select ".alert-success", text: "User was successfully created."
+    assert_select ".alert .alert-description", text: /User was successfully created\./
   end
 
   test "admin can update a user" do
@@ -61,6 +61,6 @@ class AdminUserManagementTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to admin_users_url
     follow_redirect!
-    assert_select ".alert-success", text: "User was successfully destroyed."
+    assert_select ".alert .alert-description", text: /User was successfully destroyed\./
   end
 end

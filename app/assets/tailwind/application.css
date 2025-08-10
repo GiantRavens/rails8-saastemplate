@@ -285,6 +285,21 @@
     @apply rounded-full bg-green-600 text-white;
   }
 
+  /* button size variants */
+  .btn-sm {
+    padding-block: calc(var(--spacing) * 1.5);
+    padding-inline: calc(var(--spacing) * 3);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+
+  .btn-lg {
+    padding-block: calc(var(--spacing) * 3);
+    padding-inline: calc(var(--spacing) * 5);
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+
   /* alert components */
   .alert {
     @apply p-4 border border-gray-100 rounded-xl shadow-sm;

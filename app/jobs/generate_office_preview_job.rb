@@ -26,8 +26,8 @@ class GenerateOfficePreviewJob < ApplicationJob
         return
       end
 
-      convert_cmd = [soffice, "--headless", "--nologo", "--nolockcheck", "--nofirststartwizard",
-                     "--convert-to", "pdf", "--outdir", pdf_dir, original_path]
+      convert_cmd = [ soffice, "--headless", "--nologo", "--nolockcheck", "--nofirststartwizard",
+                     "--convert-to", "pdf", "--outdir", pdf_dir, original_path ]
       stdout, stderr, status = Open3.capture3(*convert_cmd)
       Rails.logger.info("GenerateOfficePreviewJob soffice stdout: #{stdout}") if stdout.present?
       Rails.logger.warn("GenerateOfficePreviewJob soffice stderr: #{stderr}") if stderr.present?
@@ -75,8 +75,8 @@ class GenerateOfficePreviewJob < ApplicationJob
       end
       density = (ENV["OFFICE_PREVIEW_DENSITY"] || 150).to_i
       quality = (ENV["OFFICE_PREVIEW_QUALITY"] || 90).to_i
-      raster_cmd = [*convert_cmd_parts, "-density", density.to_s, "#{pdf_path}[0]", "-quality", quality.to_s,
-                    "-background", "white", "-alpha", "remove", png_path]
+      raster_cmd = [ *convert_cmd_parts, "-density", density.to_s, "#{pdf_path}[0]", "-quality", quality.to_s,
+                    "-background", "white", "-alpha", "remove", png_path ]
       stdout, stderr, status = Open3.capture3(*raster_cmd)
       Rails.logger.info("GenerateOfficePreviewJob convert stdout: #{stdout}") if stdout.present?
       Rails.logger.warn("GenerateOfficePreviewJob convert stderr: #{stderr}") if stderr.present?
@@ -134,13 +134,13 @@ class GenerateOfficePreviewJob < ApplicationJob
   def resolve_convert
     if ENV["CONVERT_BIN"].present?
       bin = ENV["CONVERT_BIN"].to_s
-      return [bin]
+      return [ bin ]
     end
     convert_bin = `which convert`.to_s.strip
-    return [convert_bin] if convert_bin.present? && File.executable?(convert_bin)
+    return [ convert_bin ] if convert_bin.present? && File.executable?(convert_bin)
     # ImageMagick 7 often exposes the 'magick' wrapper
     magick_bin = `which magick`.to_s.strip
-    return [magick_bin, "convert"] if magick_bin.present? && File.executable?(magick_bin)
+    return [ magick_bin, "convert" ] if magick_bin.present? && File.executable?(magick_bin)
     nil
   end
 end

@@ -56,7 +56,7 @@ class DeviseErrorMessagesTest < ActionDispatch::IntegrationTest
   end
 
   test "displays flash error on invalid password change" do
-    user = users(:one)
+    user = users(:regular_user)
     token = user.send_reset_password_instructions
 
     get edit_user_password_path(reset_password_token: token)

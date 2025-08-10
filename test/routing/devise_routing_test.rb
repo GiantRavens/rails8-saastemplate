@@ -13,33 +13,35 @@ class DeviseRoutingTest < ActionDispatch::IntegrationTest
   end
 
   test "devise signup routes" do
-    assert_routing({ path: "signup", method: "get" }, { controller: "devise/registrations", action: "new" })
-    assert_routing({ path: "signup", method: "post" }, { controller: "devise/registrations", action: "create" })
+    assert_routing({ path: "signup", method: "get" }, { controller: "users/registrations", action: "new" })
+    # Devise maps registrations#create to root path when path is ""
+    assert_routing({ path: "", method: "post" }, { controller: "users/registrations", action: "create" })
   end
 
   test "devise profile routes" do
-    assert_routing({ path: "profile", method: "get" }, { controller: "devise/registrations", action: "edit" })
-    assert_routing({ path: "profile", method: "patch" }, { controller: "devise/registrations", action: "update" })
-    assert_routing({ path: "profile", method: "put" }, { controller: "devise/registrations", action: "update" })
+    assert_routing({ path: "profile", method: "get" }, { controller: "users/registrations", action: "edit" })
+    # Update routes are at root path
+    assert_routing({ path: "", method: "patch" }, { controller: "users/registrations", action: "update" })
+    assert_routing({ path: "", method: "put" }, { controller: "users/registrations", action: "update" })
   end
 
   test "devise password routes" do
-    assert_routing({ path: "password/new", method: "get" }, { controller: "devise/passwords", action: "new" })
-    assert_routing({ path: "password", method: "post" }, { controller: "devise/passwords", action: "create" })
-    assert_routing({ path: "password/edit", method: "get" }, { controller: "devise/passwords", action: "edit" })
-    assert_routing({ path: "password", method: "patch" }, { controller: "devise/passwords", action: "update" })
-    assert_routing({ path: "password", method: "put" }, { controller: "devise/passwords", action: "update" })
+    assert_routing({ path: "password/new", method: "get" }, { controller: "users/passwords", action: "new" })
+    assert_routing({ path: "password", method: "post" }, { controller: "users/passwords", action: "create" })
+    assert_routing({ path: "password/edit", method: "get" }, { controller: "users/passwords", action: "edit" })
+    assert_routing({ path: "password", method: "patch" }, { controller: "users/passwords", action: "update" })
+    assert_routing({ path: "password", method: "put" }, { controller: "users/passwords", action: "update" })
   end
 
   test "devise confirmation routes" do
-    assert_routing({ path: "confirmation/new", method: "get" }, { controller: "devise/confirmations", action: "new" })
-    assert_routing({ path: "confirmation", method: "post" }, { controller: "devise/confirmations", action: "create" })
-    assert_routing({ path: "confirmation", method: "get" }, { controller: "devise/confirmations", action: "show" })
+    assert_routing({ path: "confirmation/new", method: "get" }, { controller: "users/confirmations", action: "new" })
+    assert_routing({ path: "confirmation", method: "post" }, { controller: "users/confirmations", action: "create" })
+    assert_routing({ path: "confirmation", method: "get" }, { controller: "users/confirmations", action: "show" })
   end
 
   test "devise unlock routes" do
-    assert_routing "/unlock/new", controller: "devise/unlocks", action: "new"
-    assert_routing({ path: "unlock", method: "post" }, { controller: "devise/unlocks", action: "create" })
-    assert_routing({ path: "unlock", method: "get" }, { controller: "devise/unlocks", action: "show" })
+    assert_routing "/unlock/new", controller: "users/unlocks", action: "new"
+    assert_routing({ path: "unlock", method: "post" }, { controller: "users/unlocks", action: "create" })
+    assert_routing({ path: "unlock", method: "get" }, { controller: "users/unlocks", action: "show" })
   end
 end

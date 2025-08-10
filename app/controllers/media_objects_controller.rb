@@ -3,12 +3,24 @@ class MediaObjectsController < ApplicationController
 
   def index
     authorize MediaObject
-    @pagy, @media_objects = pagy(policy_scope(MediaObject).includes(file_attachment: :blob).order(created_at: :desc), items: 24)
+    @pagy, @media_objects = pagy(
+      policy_scope(MediaObject)
+        .includes(file_attachment: :blob)
+        .with_attached_preview_image
+        .order("media_objects.created_at DESC"),
+      items: 24
+    )
   end
 
   def library
     authorize MediaObject, :index?
-    @pagy, @media_objects = pagy(policy_scope(MediaObject).includes(file_attachment: :blob).order(created_at: :desc), items: 24)
+    @pagy, @media_objects = pagy(
+      policy_scope(MediaObject)
+        .includes(file_attachment: :blob)
+        .with_attached_preview_image
+        .order("media_objects.created_at DESC"),
+      items: 24
+    )
     render partial: "media_objects/library", locals: { pagy: @pagy, media_objects: @media_objects }, layout: false
   end
 
@@ -51,7 +63,7 @@ class MediaObjectsController < ApplicationController
       if mo.file.attached? && mo.save
         created << mo
       else
-        errors << (mo.errors.full_messages.presence || ["Upload failed"]).join(", ")
+        errors << (mo.errors.full_messages.presence || [ "Upload failed" ]).join(", ")
       end
     end
 
@@ -72,8 +84,8 @@ class MediaObjectsController < ApplicationController
     authorize @media_object
     scope = policy_scope(MediaObject)
     # Index uses created_at desc; define prev (newer) and next (older) relative to current
-    @prev_media = scope.where("created_at > ?", @media_object.created_at).order(created_at: :asc).first
-    @next_media = scope.where("created_at < ?", @media_object.created_at).order(created_at: :desc).first
+    @prev_media = scope.where("media_objects.created_at > ?", @media_object.created_at).order("media_objects.created_at ASC").first
+    @next_media = scope.where("media_objects.created_at < ?", @media_object.created_at).order("media_objects.created_at DESC").first
   end
 
   def card

@@ -2,7 +2,7 @@
 
 class Users::RegistrationsController < Devise::RegistrationsController
   include Pundit::Authorization
-  before_action :configure_account_update_params, only: [:update]
+  before_action :configure_account_update_params, only: [ :update ]
 
   # GET /resource/edit
   def edit
@@ -72,15 +72,15 @@ class Users::RegistrationsController < Devise::RegistrationsController
   end
 
   def configure_account_update_params
-    devise_parameter_sanitizer.permit(:account_update, keys: [:firstname, :middlename, :lastname, :nickname, :organization, :bio, :avatar])
+    devise_parameter_sanitizer.permit(:account_update, keys: [ :firstname, :middlename, :lastname, :nickname, :organization, :bio, :avatar ])
   end
 
   def load_media_images
     @media_images = policy_scope(MediaObject)
                       .includes(file_attachment: :blob)
-                      .joins(file_attachment: :blob)
                       .where(user_id: current_user.id)
                       .where("active_storage_blobs.content_type LIKE ?", "image/%")
+                      .references(:active_storage_blobs)
                       .order(created_at: :desc)
   end
 

@@ -85,4 +85,21 @@
 
     </div>
   </section>
+
+  <section class="mt-16">
+    <div class="p-6 rounded-lg bg-[var(--card-bg)] border border-[var(--border-color)]">
+      <h2 class="h2 inline-flex items-center gap-2">
+        <%= icon "gauge-high", library: "fontawesome", type: "custom", variant: "solid", class: "relative inline h-6 w-6 bottom-0.25 text-[var(--accent)]" %>
+        <span>Performance Profiling (Dev Only)</span>
+      </h2>
+      <p class="mt-2 text-[var(--fg-secondary)]">
+        Development now includes <code>rack-mini-profiler</code>, slow SQL/render loggers, and <code>bullet</code> to catch N+1 and unused eager loading.
+        Production remains unaffected. See the <strong>DEVLOG</strong> for details.
+      </p>
+      <div class="mt-4 flex gap-3">
+        <%= link_to "View Media Library", media_objects_path, class: "btn btn-primary" %>
+        <%= link_to "Read DEVLOG", "/DEVLOG/devlog.md", class: "btn" %>
+      </div>
+    </div>
+  </section>
 </div>
