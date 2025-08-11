@@ -1,7 +1,9 @@
 <div class="cont-wide">
-  <div class="flex items-center justify-between mb-8">
-    <h1 class="h1">Users</h1>
-    <%= link_to "New User", new_admin_user_path, class: "px-4 py-2 rounded-md bg-[var(--accent)] text-sm font-medium text-white hover:opacity-90 whitespace-nowrap" %>
+  <div class="flex items-end justify-between mb-8">
+    <h1 class="h1 pt-0 leading-tight">Users</h1>
+    <div class="flex items-end pb-0.5">
+      <%= link_to icon("plus", library: "fontawesome", type: "custom", variant: "solid", class: "w-4 h-4 mr-1") + "New User", new_admin_user_path, class: "btn btn-action btn-cta whitespace-nowrap" %>
+    </div>
   </div>
 
   <div class="overflow-x-auto bg-white rounded-lg shadow">
@@ -16,15 +18,15 @@
       </thead>
       <tbody>
         <% @users.each do |user| %>
-          <tr class="border-b border-gray-400 last:border-0 odd:bg-white even:bg-gray-200 hover:bg-gray-300">
+          <tr class="border-b border-gray-400 last:border-0 odd:bg-white even:bg-gray-200">
             <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"><%= link_to user.full_name, admin_user_path(user), class: "text-blue-500 hover:underline" %></td>
             <td class="px-6 py-4"><%= user.email %></td>
             <td class="px-6 py-4"><%= user.is_orgadmin? ? 'Yes' : 'No' %></td>
             <td class="px-6 py-4 text-right whitespace-nowrap">
               <span class="inline-flex items-center gap-2">
-                <%= link_to "View", admin_user_path(user), class: "inline-flex items-center px-3 py-1.5 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700" %>
-                <%= link_to icon("pencil", library: "fontawesome", type: "custom", variant: "solid", class: "w-4 h-4 mr-1") + "Edit", edit_admin_user_path(user), class: "inline-flex items-center px-3 py-1.5 bg-gray-200 text-gray-800 text-sm font-medium rounded-md hover:bg-gray-300" %>
-                <%= link_to icon("xmark", library: "fontawesome", type: "custom", variant: "solid", class: "w-4 h-4 mr-1") + "Delete", admin_user_path(user), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "inline-flex items-center px-3 py-1.5 bg-red-600 text-white text-sm font-medium rounded-md hover:bg-red-700" %>
+                <%= link_to icon("eye", library: "fontawesome", type: "custom", variant: "solid", class: "w-4 h-4 mr-1") + "View", admin_user_path(user), class: "btn btn-action btn-neutral" %>
+                <%= link_to icon("pencil", library: "fontawesome", type: "custom", variant: "solid", class: "w-4 h-4 mr-1") + "Edit", edit_admin_user_path(user), class: "btn btn-action btn-neutral" %>
+                <%= link_to icon("xmark", library: "fontawesome", type: "custom", variant: "solid", class: "w-4 h-4 mr-1") + "Delete", admin_user_path(user), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-action btn-danger" %>
               </span>
             </td>
           </tr>

@@ -4,7 +4,7 @@
     <h2 class="h2">Media Details</h2>
   </div>
   <div class="mt-6 bg-white shadow-md rounded-lg p-6 border border-gray-200 relative">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
       <div class="md:col-span-3">
         <div id="<%= dom_id(@media_object, :preview) %>">
           <%= render partial: "media_objects/preview_block", locals: { media_object: @media_object, prev_media: @prev_media, next_media: @next_media } %>
@@ -24,7 +24,7 @@
           <% end %>
         </div>
       </div>
-      <div class="md:col-span-1">
+      <div class="md:col-span-2">
         <dl class="grid grid-cols-3 gap-x-4 gap-y-3 text-sm">
           <dt class="text-gray-500">Title</dt>
           <dd class="col-span-2 truncate" title="<%= @media_object.title.presence || @media_object.filename %>"><%= @media_object.title.presence || @media_object.filename %></dd>

@@ -230,14 +230,30 @@
 /* typography */
 @layer components {
   /* containers */
-  .cont-wide {
-    @apply container mx-auto px-5;
-  }
-  .cont-medium {
-    @apply max-w-6xl mx-auto px-5 md:px-6 lg:px-8;
-  }
+  .cont-wide,
+  .cont-medium,
   .cont-skinny {
-    @apply max-w-4xl mx-auto px-5;
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-inline: 1.25rem; /* px-5 */
+  }
+
+  /* At lg and above, use viewport ratios with caps */
+  @media (min-width: 1024px) {
+    .cont-skinny {
+      /* ~1/3 viewport, capped at 64rem */
+      max-width: min(33.333vw, 64rem);
+    }
+    .cont-medium {
+      /* ~2/3 viewport, capped at 80rem */
+      max-width: min(66.666vw, 80rem);
+    }
+    .cont-wide {
+      /* ~4/5 viewport, capped at 96rem */
+      max-width: min(80vw, 96rem);
+    }
   }
   .h1 {
     @apply pt-5 text-4xl font-bold tracking-tight;
@@ -273,10 +289,10 @@
     @apply rounded-lg bg-[var(--accent)] text-white;
   }
   .btn-danger {
-    @apply rounded-full bg-red-600 text-white;
+    @apply rounded-full bg-red-600 text-white hover:bg-red-700;
   }
   .btn-warning {
-    @apply rounded-full bg-yellow-500 text-white;
+    @apply rounded-full bg-amber-500 text-white hover:bg-amber-600;
   }
   .btn-back {
     @apply rounded-full pr-5 pl-4 bg-gray-500 text-white;
@@ -285,7 +301,16 @@
     @apply rounded-full pr-4 pl-5 bg-gray-500 text-white;
   }
   .btn-success {
-    @apply rounded-full bg-green-600 text-white;
+    @apply rounded-full bg-green-600 text-white hover:bg-green-700;
+  }
+
+  .btn-neutral {
+    @apply rounded-full bg-gray-200 text-gray-800 hover:bg-gray-300;
+  }
+
+  /* small action button (pairs with color variants) */
+  .btn-action {
+    @apply inline-flex items-center px-3 py-1.5 text-sm font-medium rounded-full leading-tight;
   }
 
   /* button size variants */

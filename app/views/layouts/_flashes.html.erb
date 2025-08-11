@@ -30,7 +30,7 @@
         title = "Notification"
       end
     %>
-    <div class="alert <%= alert_class %> relative" data-controller="alert" role="alert">
+    <div class="alert <%= alert_class %> relative" data-controller="alert" data-alert-delay-value="3000" data-action="mouseenter->alert#pause mouseleave->alert#resume" role="alert">
       <div class="flex items-center gap-4">
         <span class="<%= icon_class %>">
           <%= icon icon_name, library: :fontawesome, type: "custom", variant: :solid, class: "h-10 w-10" %>

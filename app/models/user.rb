@@ -7,6 +7,9 @@ class User < ApplicationRecord
   has_one_attached :avatar
   has_many :media_objects, dependent: :destroy
 
+  # Virtual attribute used by admin/users form to remove the avatar
+  attr_accessor :remove_avatar
+
   def full_name
     [ firstname, middlename, (nickname.present? ? "\"#{nickname}\"" : nil), lastname ].compact.reject(&:blank?).join(" ")
   end

@@ -5,11 +5,17 @@
 <% is_video_or_audio = content_type.start_with?("video/") || content_type.start_with?("audio/") %>
 <% is_text_like_local = defined?(text_like?) ? text_like?(media) : false %>
 <% is_pdf = content_type == "application/pdf" || (media.respond_to?(:preview_pdf) && media.preview_pdf.attached?) %>
+<%# Precompute PDF URL early so we can use it in data attributes %>
+<% pdf_url = nil %>
+<% if is_pdf %>
+  <% pdf_url = content_type == "application/pdf" ? url_for(media.file) : url_for(media.preview_pdf) %>
+<% end %>
 
 <div
   <% if is_pdf %>
-    data-controller="lightbox"
-    data-action="keydown@window.space->lightbox#open"
+    data-controller="pdf-open"
+    data-pdf-open-url-value="<%= pdf_url %>"
+    data-action="keydown@window.space->pdf-open#open"
   <% elsif !(is_video_or_audio || is_text_like_local) %>
     data-controller="lightbox"
     data-lightbox-prev-url-value="<%= prev_media ? media_object_path(prev_media) : '' %>"
@@ -45,12 +51,17 @@
   <% elsif is_pdf %>
     <div class="w-full" aria-label="PDF preview">
       <div class="bg-gray-100 shadow-md overflow-hidden rounded-lg relative">
-        <% pdf_url = content_type == "application/pdf" ? url_for(media.file) : url_for(media.preview_pdf) %>
-        <iframe src="<%= pdf_url %>#page=1&view=FitH" class="w-full h-[70vh]" title="PDF preview" style="border:0;"></iframe>
-        <button class="absolute inset-0 cursor-zoom-in" aria-label="Open PDF full-screen" data-action="click->lightbox#open"></button>
+        <iframe src="<%= pdf_url %>#page=1&zoom=page-width" class="w-full h-[60vh] md:h-[70vh] xl:h-[80vh]" title="PDF preview" style="border:0;"></iframe>
+        <!-- Small corner button preserves iframe scrolling while offering click-to-open -->
+        <button class="absolute top-2 right-2 bg-white/90 hover:bg-white text-xs px-3 py-1 rounded shadow border border-gray-200"
+                aria-label="Open full PDF"
+                data-action="click->pdf-open#open">
+          Open full PDF
+        </button>
       </div>
       <div class="mt-2 text-xs text-gray-500">
-        <%= link_to "Open full PDF", pdf_url, target: "_blank", rel: "noopener" %>
+        Press Space to open in a new tab, or use the button above.
+        <%= link_to "Open full PDF", pdf_url, target: "_blank", rel: "noopener", class: "ml-2 underline" %>
       </div>
     </div>
   <% elsif is_text_like_local %>
