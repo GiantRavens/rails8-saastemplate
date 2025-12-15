@@ -1,8 +1,10 @@
 GIT
   remote: https://github.com/ddnexus/pagy.git
-  revision: 5512afbb78c4bb9b9aeb2072cc101207dd971bf5
+  revision: 5492130fbae925a37ab302c3f0337ba4aaa46d89
   specs:
-    pagy (9.4.0)
+    pagy (43.2.1)
+      json
+      yaml
 
 GEM
   remote: https://rubygems.org/
@@ -469,6 +471,7 @@ GEM
     websocket-extensions (0.1.5)
     xpath (3.2.0)
       nokogiri (~> 1.8)
+    yaml (0.4.0)
     zeitwerk (2.7.3)
 
 PLATFORMS
