@@ -62,7 +62,11 @@ class Admin::UsersController < Admin::BaseController
         @user.unlock_access! if @user.access_locked?
       end
 
-      redirect_to [ :admin, @user ], notice: "User was successfully updated."
+      if turbo_frame_request?
+        render partial: "admin/users/details_panel", locals: { user: @user }
+      else
+        redirect_to [ :admin, @user ], notice: "User was successfully updated."
+      end
     else
       render :edit, status: :unprocessable_entity
     end

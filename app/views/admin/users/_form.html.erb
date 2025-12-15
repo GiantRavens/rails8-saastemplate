@@ -1,8 +1,25 @@
-<%= simple_form_for([:admin, user], html: { class: 'space-y-4' }) do |f| %>
+<%= simple_form_for([:admin, user], html: { id: 'user-edit-form', class: 'space-y-4', data: { turbo: false } }) do |f| %>
   <%= f.error_notification %>
+  <!-- Avatar full-width row -->
+  <div class="grid grid-cols-1 gap-4">
+    <div>
+      <%= f.input :avatar, as: :file,
+                label_html: { class: 'block text-sm font-medium text-gray-700' },
+                input_html: { class: 'mt-1 block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 focus:outline-none' } %>
+      <% if f.object.avatar.attached? %>
+        <div class="mt-2 flex items-center gap-3">
+          <%= image_tag f.object.avatar, class: "h-16 w-16 rounded-full object-cover" %>
+          <label class="inline-flex items-center">
+            <%= f.check_box :remove_avatar, { class: 'h-4 w-4 rounded border-gray-300 text-[var(--accent)] focus:ring-[var(--accent)]' } %>
+            <span class="ml-2 text-sm text-gray-700">Remove avatar</span>
+          </label>
+        </div>
+      <% end %>
+    </div>
+  </div>
 
-  <!-- Names: 3 columns at xl (firstname, middlename, lastname) -->
-  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+  <!-- Firstname / Middlename (2 cols) -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div>
       <%= f.input :firstname,
                   required: true,
@@ -14,15 +31,9 @@
                   label_html: { class: 'block text-sm font-medium text-gray-700' },
                   input_html: { class: 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[var(--accent)] focus:ring-[var(--accent)] sm:text-sm' } %>
     </div>
-    <div>
-      <%= f.input :lastname,
-                  required: true,
-                  label_html: { class: 'block text-sm font-medium text-gray-700' },
-                  input_html: { class: 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[var(--accent)] focus:ring-[var(--accent)] sm:text-sm' } %>
-    </div>
   </div>
 
-  <!-- Nickname next to Organization -->
+  <!-- Nickname / Lastname (2 cols) -->
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div>
       <%= f.input :nickname,
@@ -30,50 +41,39 @@
                   input_html: { class: 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[var(--accent)] focus:ring-[var(--accent)] sm:text-sm' } %>
     </div>
     <div>
+      <%= f.input :lastname,
+                  required: true,
+                  label_html: { class: 'block text-sm font-medium text-gray-700' },
+                  input_html: { class: 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[var(--accent)] focus:ring-[var(--accent)] sm:text-sm' } %>
+    </div>
+  </div>
+  <!-- Nickname next to Organization -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <%= f.input :email,
+                required: true,
+                label_html: { class: 'block text-sm font-medium text-gray-700' },
+                input_html: { class: 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[var(--accent)] focus:ring-[var(--accent)] sm:text-sm' } %>
+    </div>
+    <div>
       <%= f.input :organization,
                   label_html: { class: 'block text-sm font-medium text-gray-700' },
                   input_html: { class: 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[var(--accent)] focus:ring-[var(--accent)] sm:text-sm' } %>
     </div>
   </div>
-
   <!-- Email standalone for clarity -->
-  <div>
-    <%= f.input :email,
-                required: true,
-                label_html: { class: 'block text-sm font-medium text-gray-700' },
-                input_html: { class: 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[var(--accent)] focus:ring-[var(--accent)] sm:text-sm' } %>
-  </div>
-
-  <div>
-    <%= f.input :avatar, as: :file,
-                label_html: { class: 'block text-sm font-medium text-gray-700' },
-                input_html: { class: 'mt-1 block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 focus:outline-none' } %>
-    <% if f.object.avatar.attached? %>
-      <div class="mt-2 flex items-center gap-3">
-        <%= image_tag f.object.avatar, class: "h-16 w-16 rounded-full object-cover" %>
-        <label class="inline-flex items-center">
-          <%= f.check_box :remove_avatar, { class: 'h-4 w-4 rounded border-gray-300 text-[var(--accent)] focus:ring-[var(--accent)]' } %>
-          <span class="ml-2 text-sm text-gray-700">Remove avatar</span>
-        </label>
-      </div>
-    <% end %>
-  </div>
-
   <div>
     <%= f.input :bio, as: :text,
                 label_html: { class: 'block text-sm font-medium text-gray-700' },
                 input_html: { class: 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[var(--accent)] focus:ring-[var(--accent)] sm:text-sm', rows: 3 } %>
   </div>
-
-  
-
   <div>
     <%= f.input :password,
                 hint: 'Leave blank if you don\'t want to change it',
+                hint_html: { class: 'form-input-hint' },
                 label_html: { class: 'block text-sm font-medium text-gray-700' },
                 input_html: { class: 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[var(--accent)] focus:ring-[var(--accent)] sm:text-sm' } %>
   </div>
-
   <div class="flex space-x-8">
     <div>
       <%= f.input :is_appadmin, as: :boolean, 
@@ -88,7 +88,6 @@
                   input_html: { class: 'h-4 w-4 rounded border-gray-300 text-[var(--accent)] focus:ring-[var(--accent)]' } %>
     </div>
   </div>
-
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
     <div class="relative flex items-start">
       <div class="flex h-5 items-center">
@@ -109,11 +108,10 @@
       </div>
     </div>
   </div>
-
   <div class="pt-4 space-y-3">
     <%= f.submit "Save User", class: "btn btn-success w-full cursor-pointer" %>
     <div class="text-center">
-      <%= link_to "Cancel", admin_users_path, class: "text-sm text-gray-600 hover:underline" %>
+      <%= link_to "Cancel", (user&.persisted? ? admin_user_path(user) : admin_users_path), class: "text-sm text-gray-600 hover:underline", data: { turbo_frame: "user_details" } %>
     </div>
   </div>
 <% end %>

@@ -14,7 +14,14 @@
             impersonate_admin_user_path(@user), method: :post,
             class: "btn btn-action btn-warning" %>
       <% end %>
-      <%= link_to icon("pencil", library: "fontawesome", type: "custom", variant: "solid", class: "w-4 h-4 mr-1") + "Edit", edit_admin_user_path(@user), class: "btn btn-action btn-neutral" %>
+      <span id="header-edit-btn">
+        <%= link_to icon("pencil", library: "fontawesome", type: "custom", variant: "solid", class: "w-4 h-4 mr-1") + "Edit", edit_admin_user_path(@user), class: "btn btn-action btn-neutral", data: { turbo_frame: "user_details" } %>
+      </span>
+      <span id="header-save-btn" class="hidden">
+        <button type="button" class="btn btn-action btn-success" onclick="(function(){ var f = document.getElementById('user-edit-form'); if(f){ f.requestSubmit(); } })()">
+          <%= raw icon("floppy-disk", library: "fontawesome", type: "custom", variant: "solid", class: "w-4 h-4 mr-1") %>Save
+        </button>
+      </span>
       <%= link_to icon("xmark", library: "fontawesome", type: "custom", variant: "solid", class: "w-4 h-4 mr-1") + "Delete", admin_user_path(@user), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-action btn-danger" %>
     </div>
   </div>
@@ -61,50 +68,34 @@
         </div>
       </div>
     </div>
-    <!-- Right Column: Account Details -->
-    <div class="lg:col-span-2">
-      <div class="bg-gray-800 rounded-lg shadow">
-        <div class="px-4 py-5 sm:px-6">
-          <h3 class="text-lg leading-6 font-medium text-gray-100">Account Details</h3>
-          <p class="mt-1 max-w-2xl text-sm text-gray-100">User account status and activity.</p>
-        </div>
-        <div class="border-t border-gray-200">
-          <div class="overflow-x-auto">
-            <table class="w-full table-auto text-sm text-left text-gray-500">
-              <tbody>
-                <tr class="border-b border-gray-200/60 last:border-0 odd:bg-white even:bg-gray-200">
-                  <td class="px-6 py-4 font-medium text-gray-900">Account Status</td>
-                  <td class="px-6 py-4 text-gray-900">
-                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full <%= @user.account_status == 'Active' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' %>">
-                      <%= @user.account_status %>
-                    </span>
-                  </td>
-                </tr>
-                <tr class="border-b border-gray-200/60 last:border-0 odd:bg-white even:bg-gray-200">
-                  <td class="px-6 py-4 font-medium text-gray-900">Session Status</td>
-                  <td class="px-6 py-4 text-gray-900"><%= @user.last_sign_in_at ? "Last seen #{time_ago_in_words(@user.last_sign_in_at)} ago" : 'Never Logged In' %></td>
-                </tr>
-                <tr class="border-b border-gray-200/60 last:border-0 odd:bg-white even:bg-gray-200">
-                  <td class="px-6 py-4 font-medium text-gray-900">Created</td>
-                  <td class="px-6 py-4 text-gray-900"><%= @user.created_at.strftime("%B %d, %Y") %></td>
-                </tr>
-                <tr class="border-b border-gray-200/60 last:border-0 odd:bg-white even:bg-gray-200">
-                  <td class="px-6 py-4 font-medium text-gray-900">Confirmed</td>
-                  <td class="px-6 py-4 text-gray-900"><%= @user.confirmed_at ? @user.confirmed_at.strftime("%B %d, %Y") : 'Never' %></td>
-                </tr>
-                <tr class="border-b border-gray-200/60 last:border-0 odd:bg-white even:bg-gray-200">
-                  <td class="px-6 py-4 font-medium text-gray-900">Last Signed In</td>
-                  <td class="px-6 py-4 text-gray-900"><%= @user.last_sign_in_at ? @user.last_sign_in_at.strftime("%B %d, %Y at %I:%M %p") : 'Never' %></td>
-                </tr>
-                <tr class="border-b border-gray-200/60 last:border-0 odd:bg-white even:bg-gray-200">
-                  <td class="px-6 py-4 font-medium text-gray-900">Sign In Count</td>
-                  <td class="px-6 py-4 text-gray-900"><%= @user.sign_in_count %></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+    <!-- Right Column: Account Details (Turbo Frame) -->
+    <turbo-frame id="user_details" class="lg:col-span-2">
+      <%= render "details_panel", user: @user %>
+    </turbo-frame>
     </div>
   </div>
 </div>
+<script>
+  (function(){
+    function toggleHeaderButtons(){
+      var frame = document.getElementById('user_details');
+      if(!frame) return;
+      var hasForm = frame.querySelector && frame.querySelector('#user-edit-form');
+      var edit = document.getElementById('header-edit-btn');
+      var save = document.getElementById('header-save-btn');
+      if(!edit || !save) return;
+      if(hasForm){
+        edit.classList.add('hidden');
+        save.classList.remove('hidden');
+      } else {
+        save.classList.add('hidden');
+        edit.classList.remove('hidden');
+      }
+    }
+    document.addEventListener('turbo:frame-load', function(e){
+      if(e.target && e.target.id === 'user_details'){ toggleHeaderButtons(); }
+    });
+    // Run once on page load in case frame initially contains panel
+    document.addEventListener('turbo:load', toggleHeaderButtons);
+  })();
+</script>

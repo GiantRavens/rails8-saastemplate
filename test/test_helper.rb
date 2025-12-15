@@ -3,7 +3,13 @@ require_relative "../config/environment"
 require "rails/test_help"
 
 # Enable Bullet in test to catch N+1 and unused eager loading
-if defined?(Bullet)
+begin
+  require "bullet"
+rescue RuntimeError, LoadError
+  # Bullet is optional in this template and may lag behind Active Record releases.
+end
+
+if defined?(Bullet) && Bullet.respond_to?(:enable=)
   Bullet.enable        = true
   Bullet.bullet_logger = true
   Bullet.raise         = true   # fail tests on Bullet detections
@@ -21,20 +27,20 @@ class ActiveSupport::TestCase
     post(user_session_path, params: { user: { email: user.email, password: "password" } }); user
   end
 
-  setup    { Bullet.start_request if defined?(Bullet) }
+  setup    { Bullet.start_request if defined?(Bullet) && Bullet.respond_to?(:start_request) }
   teardown do
-    if defined?(Bullet)
-      Bullet.perform_out_of_channel_notifications if Bullet.notification?
+    if defined?(Bullet) && Bullet.respond_to?(:end_request)
+      Bullet.perform_out_of_channel_notifications if Bullet.respond_to?(:notification?) && Bullet.notification?
       Bullet.end_request
     end
   end
 end
 
 class ActionDispatch::IntegrationTest
-  setup    { Bullet.start_request if defined?(Bullet) }
+  setup    { Bullet.start_request if defined?(Bullet) && Bullet.respond_to?(:start_request) }
   teardown do
-    if defined?(Bullet)
-      Bullet.perform_out_of_channel_notifications if Bullet.notification?
+    if defined?(Bullet) && Bullet.respond_to?(:end_request)
+      Bullet.perform_out_of_channel_notifications if Bullet.respond_to?(:notification?) && Bullet.notification?
       Bullet.end_request
     end
   end

@@ -3,7 +3,7 @@ import * as ActiveStorage from "@rails/activestorage"
 
 // Connects to data-controller="uploader"
 export default class extends Controller {
-  static targets = ["input", "zone", "list", "form", "signedIds", "summary", "overall"]
+  static targets = ["input", "zone", "list", "form", "signedIds", "summary", "overall", "submit"]
 
   connect() {
     this.activeUploads = 0
@@ -12,6 +12,7 @@ export default class extends Controller {
     this.loadedBytes = 0
     this.errors = []
     this._dragDepth = 0
+    this._busy = false
     // Prevent browser opening files on drop
     this.zoneTarget.addEventListener("dragover", (e) => {
       e.preventDefault()
@@ -54,6 +55,11 @@ export default class extends Controller {
   }
 
   filesChanged(event) {
+    if (this._busy) {
+      // Ignore additional selections while we're uploading/finalizing
+      this.inputTarget.value = ""
+      return
+    }
     const files = Array.from(event.target.files || [])
     if (files.length) this.startUploads(files)
     // reset the input so selecting the same files again will trigger change
@@ -61,6 +67,8 @@ export default class extends Controller {
   }
 
   startUploads(files) {
+    if (this._busy) return
+    this._busy = true
     this.resetState()
     this.totalBytes = files.reduce((sum, f) => sum + (f.size || 0), 0)
     this.loadedBytes = 0
@@ -132,6 +140,7 @@ export default class extends Controller {
     } else {
       this.summaryTarget.textContent = this.errors.join("\n") || "No files uploaded"
       this.toggleDisabled(false)
+      this._busy = false
     }
   }
 
@@ -158,6 +167,7 @@ export default class extends Controller {
 
   toggleDisabled(disabled) {
     if (this.hasInputTarget) this.inputTarget.disabled = disabled
+    if (this.hasSubmitTarget) this.submitTarget.disabled = disabled
     if (this.hasZoneTarget) {
       this.zoneTarget.classList.toggle("opacity-60", disabled)
       this.zoneTarget.classList.toggle("pointer-events-none", disabled)
@@ -181,6 +191,10 @@ export default class extends Controller {
     try {
       const form = this.getForm()
       const action = form ? form.action : '/media_objects'
+      if (form) {
+        // Prevent the normal form submit from racing the direct-upload finalize
+        form.dataset.turbo = "false"
+      }
       const formData = form ? new FormData(form) : new FormData()
       // Ensure signed_ids are included even if building FormData manually
       if (!form) {
@@ -219,6 +233,7 @@ export default class extends Controller {
       this.summaryTarget.textContent = `Error: ${err.message}`
     } finally {
       this.toggleDisabled(false)
+      this._busy = false
     }
   }
 

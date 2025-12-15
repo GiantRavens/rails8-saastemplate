@@ -13,9 +13,11 @@
   </div>
 
   <!-- Edit Form Card -->
-  <div class="bg-white rounded-lg shadow">
-    <div class="p-6">
-      <%= render "form", user: @user %>
+  <turbo-frame id="user_details">
+    <div class="bg-white rounded-lg shadow">
+      <div class="p-6">
+        <%= render "form", user: @user %>
+      </div>
     </div>
-  </div>
+  </turbo-frame>
 </div>

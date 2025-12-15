@@ -4,7 +4,7 @@ source "https://rubygems.org"
 ruby(File.read(".ruby-version").strip.sub(/^ruby-/, "")) if File.exist?(".ruby-version")
 
 # core rails
-gem "rails", "~> 8.0.2"
+gem "rails", "~> 8.1.1"
 gem "solid_cache"
 gem "solid_queue"
 gem "solid_cable"
@@ -48,10 +48,10 @@ gem "jbuilder"
 gem "rouge", "~> 4.3"
 
 group :development, :test do
-  gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
+  gem "debug", platforms: %i[ mri mingw mswin x64_mingw ], require: "debug/prelude"
   gem "brakeman", require: false
   gem "rubocop-rails-omakase", require: false
-  gem 'bullet'
+  gem 'bullet', require: false
 end
 
 group :development do

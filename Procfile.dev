@@ -1,4 +1,3 @@
 web: bin/rails server
 css: bin/rails tailwindcss:watch
-worker: bundle exec sidekiq -C config/sidekiq.yml
-redis: sh -c 'mkdir -p tmp/redis && if lsof -iTCP:6379 -sTCP:LISTEN >/dev/null 2>&1; then echo "[procfile] Redis already running on 6379; holding process"; exec tail -f /dev/null; else exec redis-server --dir tmp/redis --dbfilename dump.rdb; fi'
+worker: bin/jobs
